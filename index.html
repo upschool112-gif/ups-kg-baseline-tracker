@@ -397,6 +397,21 @@ status('Loading class...');try{
  status('Live data loaded');activeDomain='all';render();
  }catch(err){status(err.message||String(err),true);}}
 function buildTabs(){const tabs=$('domainTabs');tabs.replaceChildren();const definitions=[['all','All 30 indicators'],...domains.map((d,i)=>[String(i+1),d.short])];definitions.forEach(([id,label])=>{const b=document.createElement('button');b.className='domain-btn '+(activeDomain===id?'active':'');b.textContent=label;b.onclick=()=>{activeDomain=id;render();};tabs.append(b);});}
+function moveScoreFocus(event){
+ const directions={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[-1,0],ArrowDown:[1,0]};
+ const direction=directions[event.key];
+ if(!direction||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.isComposing)return;
+ const cell=event.currentTarget.closest('td'),row=cell?.parentElement,body=row?.parentElement;
+ if(!cell||!row||!body)return;
+ event.preventDefault();
+ const [dr,dc]=direction;
+ let r=row.sectionRowIndex+dr,c=cell.cellIndex+dc;
+ while(r>=0&&r<body.rows.length&&c>=0&&c<body.rows[r].cells.length){
+  const target=body.rows[r].cells[c].querySelector('.score-select:not(:disabled)');
+  if(target){target.focus();return;}
+  r+=dr;c+=dc;
+ }
+}
 function renderTable(){const cols=currentIndicators(),pId=periodId(),p=per();$('visibleIndicators').textContent='Showing '+cols.length+' indicators';const editable=p?.status==='open';
 const head=$('scores').tHead,body=$('scores').tBodies[0];head.replaceChildren();body.replaceChildren();const top=document.createElement('tr'),sub=document.createElement('tr');
 const th=document.createElement('th');th.rowSpan=2;th.className='student-col';th.textContent='Student name';top.append(th);
@@ -404,7 +419,7 @@ for(let d=1;d<=6;d++){const n=cols.filter(c=>c.domain_id===d).length;if(!n)conti
 for(const ind of cols){const h=document.createElement('th');const code=document.createElement('span'),name=document.createElement('span');code.className='indicator-code';code.textContent=ind.code;name.className='indicator-caption';name.textContent=ind.title;h.title=ind.title;h.append(code,name);sub.append(h);}
 const end=document.createElement('th');end.rowSpan=2;end.className='mean-col';end.textContent='Monthly mean';top.append(end);head.append(top,sub);
 students.forEach(st=>{const tr=document.createElement('tr'),name=document.createElement('td');name.className='student-col';name.textContent=st.name;tr.append(name);
-const a=assessments[st.enrollment_id+'|'+pId];cols.forEach(ind=>{const td=document.createElement('td'),sel=document.createElement('select');sel.className='score-select r'+(getVal(st.id,pId,ind.id)||0);sel.setAttribute('aria-label',st.name+' · '+ind.title);sel.add(new Option('—',''));[1,2,3,4].forEach(v=>sel.add(new Option(String(v),String(v))));sel.value=String(getVal(st.id,pId,ind.id)??'');sel.disabled=!editable||(!!a&&a.status!=='draft');sel.onchange=async()=>{sel.disabled=true;const val=sel.value;try{await saveRating(st,ind,val);sel.className='score-select r'+(val||0);updateMean(tr,st,pId);renderReports();status('Saved');}catch(err){sel.value=String(getVal(st.id,pId,ind.id)??'');status(err.message||String(err),true);}finally{sel.disabled=!editable||(!!assessments[st.enrollment_id+'|'+pId]&&assessments[st.enrollment_id+'|'+pId].status!=='draft');}};td.append(sel);tr.append(td);});const avgtd=document.createElement('td');avgtd.className='mean-col';avgtd.dataset.mean='true';tr.append(avgtd);body.append(tr);updateMean(tr,st,pId);});}
+const a=assessments[st.enrollment_id+'|'+pId];cols.forEach(ind=>{const td=document.createElement('td'),sel=document.createElement('select');sel.className='score-select r'+(getVal(st.id,pId,ind.id)||0);sel.setAttribute('aria-label',st.name+' · '+ind.title);sel.add(new Option('—',''));[1,2,3,4].forEach(v=>sel.add(new Option(String(v),String(v))));sel.value=String(getVal(st.id,pId,ind.id)??'');sel.disabled=!editable||(!!a&&a.status!=='draft');sel.addEventListener('keydown',moveScoreFocus);sel.onchange=async()=>{sel.disabled=true;const val=sel.value;try{await saveRating(st,ind,val);sel.className='score-select r'+(val||0);updateMean(tr,st,pId);renderReports();status('Saved');}catch(err){sel.value=String(getVal(st.id,pId,ind.id)??'');status(err.message||String(err),true);}finally{sel.disabled=!editable||(!!assessments[st.enrollment_id+'|'+pId]&&assessments[st.enrollment_id+'|'+pId].status!=='draft');}};td.append(sel);tr.append(td);});const avgtd=document.createElement('td');avgtd.className='mean-col';avgtd.dataset.mean='true';tr.append(avgtd);body.append(tr);updateMean(tr,st,pId);});}
 function updateMean(row,st,pId){row.querySelector('[data-mean]').textContent=fmt(av(valuesFor(st.id,pId)));}
 async function saveRating(st,ind,value){
  const p=per();if(p?.status!=='open')throw Error('This period is not open for scoring.');
