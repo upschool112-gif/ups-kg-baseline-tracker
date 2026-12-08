@@ -115,6 +115,21 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   .toolbar,.stat-grid,.grid-4,.admin-grid{grid-template-columns:1fr}
   .tablewrap .student-col{min-width:185px;max-width:185px}
 }
+
+#progressDialog{width:min(1550px,calc(100% - 24px));max-height:94vh;margin:auto}
+.progress-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:10px 0}
+.progress-grid{max-height:57vh;overflow:auto;border:1px solid var(--line);border-radius:10px;scroll-padding:95px 8px 8px min(210px,42vw)}
+#progressScores{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}
+#progressScores th,#progressScores td{padding:7px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+#progressScores thead th{position:sticky;top:0;z-index:2;width:145px;max-width:145px;white-space:normal;overflow-wrap:anywhere;background:#ece4f8;vertical-align:bottom;font-size:12px}
+#progressScores tr>:first-child{position:sticky;left:0;z-index:1;width:min(200px,40vw);min-width:min(200px,40vw);text-align:left;background:#fff}
+#progressScores thead tr>:first-child{z-index:3;background:#ece4f8}
+#progressScores tbody tr:nth-child(even)>*{background:#faf7fd}
+#progressScores .progress-learner{padding:4px;text-align:left;color:var(--primary);background:none;box-shadow:none}
+#progressScores .score-select{width:68px;max-width:none;text-transform:uppercase}
+#progressScores .score-select:focus{outline:2px solid var(--primary);outline-offset:1px}
+#progressScores .score-select[aria-invalid=true]{outline-color:var(--danger);background:var(--r1)}
+#progressDetails{max-width:900px;margin:0 auto}
 </style>
 </head>
 <body>
@@ -308,21 +323,26 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     </section>
   </section>
 
-    <dialog id="progressDialog" class="card" aria-labelledby="progressTitle" style="width:min(900px,calc(100% - 24px));max-height:90vh;margin:auto">
+    <dialog id="progressDialog" class="card" aria-labelledby="progressTitle">
       <div class="row">
         <h2 id="progressTitle">Progress Report Entry</h2>
         <button id="progressClose" class="secondary" type="button">Back to Baseline Tracker</button>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px">
+      <div class="progress-controls">
         <label>Class<select id="progressClass"></select></label>
         <label>Term<select id="progressTerm"><option value="1">Term 1</option><option value="2">Term 2</option><option value="3">Term 3</option></select></label>
-        <label>Learner<select id="progressLearner"></select></label>
+        <label>Developmental domain<select id="progressDomain"></select></label>
       </div>
-      <form id="progressForm" class="hidden">
+      <p class="muted">Type BG (Beginning), DV (Developing), or CO (Consistent). Use the arrow keys to move between cells. Leave unassessed competencies blank. Click a learner’s name for comments and attendance.</p>
+      <div id="progressGrid" class="progress-grid hidden" tabindex="0" role="region" aria-label="Class competency ratings">
+        <table id="progressScores" aria-label="Competency ratings by learner"><thead></thead><tbody></tbody></table>
+      </div>
+      <section id="progressDetails" class="hidden" aria-labelledby="progressDetailsTitle">
+        <div class="row">
+          <h3 id="progressDetailsTitle"></h3>
+          <button id="progressDetailsClose" class="secondary" type="button">Back to competency grid</button>
+        </div>
         <fieldset id="progressFields" style="padding:0;border:0;min-width:0">
-          <h3>Competency ratings</h3>
-          <p class="muted">BG = Beginning · DV = Developing · CO = Consistent. Leave unassessed skills blank.</p>
-          <div id="progressRatings"></div>
           <h3><label for="progressRemarks">Teacher’s comments</label></h3>
           <p class="muted">Include a specific observation, a strength, and a suggested next step.</p>
           <textarea id="progressRemarks" rows="4" maxlength="4000" style="width:100%;font:inherit"></textarea>
@@ -335,10 +355,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
               <tfoot><tr><th scope="row">Term total</th><td id="progressTotal0">—</td><td id="progressTotal1">—</td><td id="progressTotal2">—</td></tr></tfoot>
             </table>
           </div>
-          <button id="progressSave" type="submit" style="margin-top:12px" disabled>Save progress report</button>
         </fieldset>
-      </form>
-      <p id="progressStatus" role="status" aria-live="polite"></p>
+      </section>
+      <div class="row" style="margin-top:12px">
+        <button id="progressSave" type="button" disabled>Save progress reports</button>
+        <span id="progressStatus" role="status" aria-live="polite"></span>
+      </div>
     </dialog>
 
 </main>
@@ -834,13 +856,19 @@ const progressCompetencies = {
 };
 const progressMonths = [["June","July","August","September"],["September","October","November","December"],["January","February","March","April"]];
 const progressRatingCodes = ['BG', 'DV', 'CO'];
+
+const progressColumns = Object.entries(progressCompetencies).flatMap(([domain, competencies]) =>
+  competencies.map(competency => ({...competency, domain})));
 const progressDialog = $('progressDialog');
-const progressForm = $('progressForm');
-const progressSelectors = [$('progressClass'), $('progressTerm'), $('progressLearner')];
+const progressGrid = $('progressGrid');
+const progressDetails = $('progressDetails');
+const progressSelectors = [$('progressClass'), $('progressTerm')];
+const progressReports = new Map();
+const progressDirty = new Set();
+let progressLearners = [];
 let progressSelection = [];
-let progressRevision = null;
-let progressDirty = false;
 let progressBusy = false;
+let progressDetailsId = null;
 let progressAttendanceInputs = [];
 
 function progressStatus(message) {
@@ -849,13 +877,95 @@ function progressStatus(message) {
 
 function setProgressBusy(busy) {
   progressBusy = busy;
-  progressSelectors.forEach(select => { select.disabled = busy; });
-  $('progressFields').disabled = busy;
-  $('progressClose').disabled = busy;
+  [...progressSelectors, $('progressDomain'), $('progressClose')].forEach(control => { control.disabled = busy; });
+  progressGrid.inert = busy;
+  progressDetails.inert = busy;
+  $('progressSave').disabled = busy || !progressDirty.size;
 }
 
 function confirmProgressLeave() {
-  return !progressBusy && (!progressDirty || window.confirm('Discard unsaved changes to this progress report?'));
+  return !progressBusy && (!progressDirty.size || window.confirm('Discard unsaved progress reports for this class and term?'));
+}
+
+function getProgressReport(id) {
+  if (!progressReports.has(id)) progressReports.set(id, {ratings: {}, remarks: '', attendance: {}, revision: null});
+  return progressReports.get(id);
+}
+
+function markProgressDirty(id) {
+  progressDirty.add(id);
+  $('progressSave').disabled = false;
+  progressStatus('Unsaved changes for ' + progressDirty.size + (progressDirty.size === 1 ? ' learner.' : ' learners.'));
+}
+
+function renderProgressGrid() {
+  const table = $('progressScores');
+  const domain = $('progressDomain').value;
+  const columns = progressColumns.map((column, index) => ({...column, index}))
+    .filter(column => !domain || column.domain === domain);
+  const header = document.createElement('tr');
+  const studentHeader = document.createElement('th');
+  studentHeader.scope = 'col';
+  studentHeader.textContent = 'Learner name';
+  header.append(studentHeader);
+  for (const column of columns) {
+    const heading = document.createElement('th');
+    heading.scope = 'col';
+    heading.textContent = column.label;
+    heading.title = [column.domain, column.sub].filter(Boolean).join(' · ');
+    header.append(heading);
+  }
+  table.tHead.replaceChildren(header);
+  const rows = document.createDocumentFragment();
+  for (const {id, name} of progressLearners) {
+    const row = document.createElement('tr');
+    const heading = document.createElement('th');
+    heading.scope = 'row';
+    const learnerButton = document.createElement('button');
+    learnerButton.type = 'button';
+    learnerButton.className = 'progress-learner';
+    learnerButton.textContent = name;
+    learnerButton.title = 'Open comments and attendance';
+    learnerButton.dataset.learnerId = id;
+    learnerButton.onclick = () => showProgressDetails(id, name);
+    heading.append(learnerButton);
+    row.append(heading);
+    const report = getProgressReport(id);
+    for (const {index, label} of columns) {
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'score-select';
+      input.maxLength = 2;
+      input.spellcheck = false;
+      input.autocomplete = 'off';
+      input.setAttribute('aria-label', name + ' · ' + label);
+      input.value = report.ratings[index] ?? '';
+      updateProgressCellStyle(input);
+      input.addEventListener('focus', () => input.select());
+      input.addEventListener('keydown', moveScoreFocus);
+      input.addEventListener('input', () => {
+        input.value = input.value.trim().toUpperCase();
+        if (input.value) report.ratings[index] = input.value;
+        else delete report.ratings[index];
+        markProgressDirty(id);
+        updateProgressCellStyle(input);
+        if (input.value.length === 2 && !progressRatingCodes.includes(input.value)) {
+          progressStatus('Enter BG, DV, or CO, or clear the cell.');
+        }
+      });
+      row.insertCell().append(input);
+    }
+    rows.append(row);
+  }
+  table.tBodies[0].replaceChildren(rows);
+}
+
+function updateProgressCellStyle(input) {
+  const rating = input.value;
+  const index = progressRatingCodes.indexOf(rating);
+  input.setAttribute('aria-invalid', String(Boolean(rating) && index < 0));
+  input.classList.remove('r0', 'r1', 'r2', 'r3');
+  input.classList.add('r' + (index + 1));
 }
 
 function showProgressTotals() {
@@ -865,41 +975,12 @@ function showProgressTotals() {
   }
 }
 
-function renderProgressReport(record, term) {
-  progressRevision = record?.revision ?? null;
-  let index = 0;
-  $('progressRatings').replaceChildren();
-  for (const [domain, competencies] of Object.entries(progressCompetencies)) {
-    const details = document.createElement('details');
-    details.style.marginBottom = '12px';
-    const heading = document.createElement('summary');
-    heading.textContent = domain;
-    heading.style.fontWeight = '600';
-    details.append(heading);
-    let previousGroup = '';
-    for (const {sub, label} of competencies) {
-      if (sub && sub !== previousGroup) {
-        const subheading = document.createElement('h4');
-        subheading.textContent = sub;
-        details.append(subheading);
-        previousGroup = sub;
-      }
-      const row = document.createElement('label');
-      row.style.cssText = 'display:grid;grid-template-columns:1fr 88px;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)';
-      const title = document.createElement('span');
-      title.textContent = label;
-      const select = document.createElement('select');
-      select.dataset.progressRating = index;
-      select.add(new Option('—', ''));
-      progressRatingCodes.forEach(code => select.add(new Option(code, code)));
-      select.value = record?.ratings?.[index] ?? '';
-      row.append(title, select);
-      details.append(row);
-      index++;
-    }
-    $('progressRatings').append(details);
-  }
-  $('progressRemarks').value = record?.remarks ?? '';
+function showProgressDetails(id, name) {
+  progressDetailsId = id;
+  const report = getProgressReport(id);
+  const term = Number($('progressTerm').value);
+  $('progressDetailsTitle').textContent = name + ' · Term ' + term;
+  $('progressRemarks').value = report.remarks;
   $('progressSeptember').classList.toggle('hidden', term === 3);
   $('progressAttendance').replaceChildren();
   progressAttendanceInputs = progressMonths[term - 1].map(month => {
@@ -915,127 +996,162 @@ function renderProgressReport(record, term) {
       input.max = '31';
       input.step = '1';
       input.setAttribute('aria-label', month + ' ' + label.toLowerCase());
-      input.value = record?.attendance?.[month]?.[column] ?? '';
+      input.value = report.attendance[month]?.[column] ?? '';
+      input.oninput = () => {
+        const values = report.attendance[month] ?? [null, null, null];
+        values[column] = input.validity.badInput ? NaN : input.value === '' ? null : Number(input.value);
+        if (values.every(value => value === null)) delete report.attendance[month];
+        else report.attendance[month] = values;
+        markProgressDirty(id);
+        showProgressTotals();
+      };
       row.insertCell().append(input);
       return input;
     });
   });
   showProgressTotals();
-  progressDirty = false;
-  $('progressSave').disabled = true;
-  progressForm.classList.remove('hidden');
+  progressGrid.classList.add('hidden');
+  progressDetails.classList.remove('hidden');
+  $('progressRemarks').focus();
 }
 
-async function loadProgressReport(refreshLearners) {
+function showProgressGrid() {
+  const previousLearner = progressDetailsId;
+  progressDetailsId = null;
+  progressDetails.classList.add('hidden');
+  progressGrid.classList.toggle('hidden', !progressLearners.length);
+  if (previousLearner) {
+    progressGrid.querySelector('[data-learner-id="' + previousLearner + '"]')?.focus();
+  }
+}
+
+async function loadProgressClass() {
   setProgressBusy(true);
-  progressDirty = false;
-  progressForm.classList.add('hidden');
-  progressStatus('Loading progress report…');
+  progressDirty.clear();
+  progressReports.clear();
+  progressLearners = [];
+  showProgressGrid();
+  progressSelection = progressSelectors.map(select => select.value);
+  progressStatus('Loading class progress reports…');
   try {
-    if (refreshLearners) {
-      $('progressLearner').replaceChildren();
-      const enrollments = check(await db.from('kg_enrollments')
-        .select('id,kg_students(full_name)').eq('section_id', $('progressClass').value).eq('active', true));
-      enrollments.forEach(entry => { entry.name = entry.kg_students?.full_name || 'Unnamed learner'; });
-      enrollments.sort((left, right) => left.name.localeCompare(right.name));
-      setopts($('progressLearner'), enrollments, entry => entry.name, entry => entry.id);
-    }
-    progressSelection = progressSelectors.map(select => select.value);
-    const enrollment = $('progressLearner').value;
     const term = Number($('progressTerm').value);
-    if (!enrollment) {
-      progressStatus('This class has no active learners.');
-      return;
+    const enrollments = check(await db.from('kg_enrollments')
+      .select('id,kg_students(full_name)').eq('section_id', $('progressClass').value).eq('active', true));
+    const learners = enrollments.map(entry => ({id: entry.id, name: entry.kg_students?.full_name || 'Unnamed learner'}))
+      .sort((left, right) => left.name.localeCompare(right.name));
+    for (let start = 0; start < learners.length; start += 100) {
+      const ids = learners.slice(start, start + 100).map(learner => learner.id);
+      const records = check(await db.from('kg_progress_reports').select('enrollment_id,ratings,remarks,attendance,revision')
+        .eq('term', term).in('enrollment_id', ids));
+      records.forEach(record => progressReports.set(record.enrollment_id, record));
     }
-    const record = check(await db.from('kg_progress_reports').select('ratings,remarks,attendance,revision')
-      .eq('enrollment_id', enrollment).eq('term', term).maybeSingle());
-    renderProgressReport(record, term);
-    progressStatus(record ? 'Saved report loaded.' : 'Enter ratings, comments, or attendance to start this report.');
+    progressLearners = learners;
+    renderProgressGrid();
+    showProgressGrid();
+    progressGrid.scrollTop = 0;
+    progressGrid.scrollLeft = 0;
+    progressStatus(learners.length ? learners.length + ' learners loaded.' : 'This class has no active learners.');
   } catch (error) {
-    progressSelection = progressSelectors.map(select => select.value);
-    progressStatus('Could not load the report. Reopen Progress Report Entry to retry. ' + error.message);
+    progressStatus('Could not load progress reports. Reopen Progress Report Entry to retry. ' + error.message);
   } finally {
     setProgressBusy(false);
   }
+}
+
+function validateProgressReport(report) {
+  const invalidRating = Object.keys(report.ratings).find(index => !progressRatingCodes.includes(report.ratings[index]));
+  if (invalidRating !== undefined) return 'Enter BG, DV, or CO for “' + progressColumns[invalidRating].label + ',” or clear the cell.';
+  for (const [month, values] of Object.entries(report.attendance)) {
+    if (values.some(value => value !== null && (!Number.isInteger(value) || value < 0 || value > 31))) {
+      return month + ' attendance must use whole numbers from 0 to 31.';
+    }
+    const [days, present, absent] = values;
+    if (days !== null && ((present ?? 0) + (absent ?? 0) > days ||
+        (present !== null && absent !== null && present + absent !== days))) {
+      return month + ' days present and absent must add up to class days when the row is complete.';
+    }
+  }
+  return '';
+}
+
+async function saveProgressReports() {
+  if (!progressDirty.size || progressBusy) return;
+  const pending = progressLearners.filter(learner => progressDirty.has(learner.id));
+  for (const learner of pending) {
+    const error = validateProgressReport(getProgressReport(learner.id));
+    if (error) {
+      progressStatus(learner.name + ' · ' + error);
+      return;
+    }
+  }
+  setProgressBusy(true);
+  progressStatus('Saving progress reports…');
+  const term = Number($('progressTerm').value);
+  const failures = [];
+  for (const {id, name} of pending) {
+    const report = getProgressReport(id);
+    try {
+      const payload = {ratings: report.ratings, attendance: report.attendance, remarks: report.remarks.trim(), updated_by: user.id};
+      const table = db.from('kg_progress_reports');
+      const request = report.revision === null
+        ? table.insert({...payload, enrollment_id: id, term})
+        : table.update(payload).eq('enrollment_id', id).eq('term', term).eq('revision', report.revision);
+      const saved = check(await request.select('revision').maybeSingle());
+      if (!saved) throw new Error('The report changed elsewhere or is no longer editable. Copy your edits and reopen the class.');
+      report.revision = saved.revision;
+      progressDirty.delete(id);
+    } catch (error) {
+      const message = error.code === '23505'
+        ? 'Another session created this report. Copy your edits and reopen the class.'
+        : error.message;
+      failures.push(name + ' · ' + message);
+    }
+  }
+  const savedCount = pending.length - failures.length;
+  progressStatus(savedCount + (savedCount === 1 ? ' report saved.' : ' reports saved.') +
+    (failures.length ? ' ' + failures.length + ' unsaved. ' + failures[0] : ''));
+  setProgressBusy(false);
 }
 
 $('progressOpen').onclick = () => {
   setopts($('progressClass'), sections, section => section.level + ' ' + section.name, section => section.id);
   $('progressClass').value = $('section').value;
+  const domains = Object.keys(progressCompetencies);
+  setopts($('progressDomain'), ['', ...domains], domain => domain || 'All domains', domain => domain);
   progressDialog.showModal();
-  loadProgressReport(true);
+  loadProgressClass();
 };
 $('progressClose').onclick = () => {
   if (confirmProgressLeave()) {
-    progressDirty = false;
+    progressDirty.clear();
     progressDialog.close();
   }
 };
 progressDialog.addEventListener('cancel', event => {
   if (!confirmProgressLeave()) event.preventDefault();
-  else progressDirty = false;
+  else progressDirty.clear();
 });
 window.addEventListener('beforeunload', event => {
-  if (!progressDirty && !progressBusy) return;
+  if (!progressDirty.size && !progressBusy) return;
   event.preventDefault();
   event.returnValue = '';
 });
 progressSelectors.forEach((select, index) => {
   select.onchange = () => {
-    if (confirmProgressLeave()) loadProgressReport(index === 0);
+    if (confirmProgressLeave()) loadProgressClass();
     else select.value = progressSelection[index];
   };
 });
-progressForm.oninput = () => {
-  progressDirty = true;
-  $('progressSave').disabled = false;
-  showProgressTotals();
-  progressStatus('Unsaved changes.');
+$('progressDomain').onchange = () => {
+  renderProgressGrid();
+  progressGrid.scrollLeft = 0;
 };
-progressForm.onsubmit = async event => {
-  event.preventDefault();
-  if (!progressDirty || progressBusy) return;
-  const [section, enrollment_id, term] = [$('progressClass').value, $('progressLearner').value, Number($('progressTerm').value)];
-  if (!section || !enrollment_id) return;
-  const ratings = {};
-  progressForm.querySelectorAll('[data-progress-rating]').forEach(select => {
-    if (select.value) ratings[select.dataset.progressRating] = select.value;
-  });
-  const attendance = {};
-  for (const [index, inputs] of progressAttendanceInputs.entries()) {
-    const values = inputs.map(input => input.value === '' ? null : Number(input.value));
-    const [days, present, absent] = values;
-    const month = progressMonths[term - 1][index];
-    if (days !== null && ((present ?? 0) + (absent ?? 0) > days ||
-        (present !== null && absent !== null && present + absent !== days))) {
-      progressStatus(month + ': Days present and absent must add up to class days when the row is complete.');
-      inputs[0].focus();
-      return;
-    }
-    if (values.some(value => value !== null)) attendance[month] = values;
-  }
-  setProgressBusy(true);
-  progressStatus('Saving progress report…');
-  try {
-    const payload = {ratings, attendance, remarks: $('progressRemarks').value.trim(), updated_by: user.id};
-    const table = db.from('kg_progress_reports');
-    const request = progressRevision === null
-      ? table.insert({...payload, enrollment_id, term})
-      : table.update(payload).eq('enrollment_id', enrollment_id).eq('term', term).eq('revision', progressRevision);
-    const saved = check(await request.select('revision').maybeSingle());
-    if (!saved) throw new Error('The saved report has changed or is no longer editable. Copy any changes you need, then reopen the report.');
-    progressRevision = saved.revision;
-    progressDirty = false;
-    $('progressSave').disabled = true;
-    progressStatus('Progress report saved.');
-  } catch (error) {
-    progressStatus(error.code === '23505'
-      ? 'Another session already created this report. Copy any changes you need, then reopen the report.'
-      : 'Could not save the report. ' + error.message);
-  } finally {
-    setProgressBusy(false);
-  }
+$('progressDetailsClose').onclick = showProgressGrid;
+$('progressRemarks').oninput = () => {
+  getProgressReport(progressDetailsId).remarks = $('progressRemarks').value;
+  markProgressDirty(progressDetailsId);
 };
+$('progressSave').onclick = saveProgressReports;
 
 if(db)db.auth.getSession().then(({data})=>{if(data.session)bootstrap();}).catch(e=>$('error').textContent=e.message);
 </script>
