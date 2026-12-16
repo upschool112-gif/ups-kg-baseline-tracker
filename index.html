@@ -159,7 +159,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
           <input id="email" type="email" placeholder="teacher@school.com" required>
           <div style="margin-top:12px"><label class="label" for="password">Password</label><input id="password" type="password" autocomplete="current-password" required minlength="4" placeholder="Enter your password"></div>
           <div class="row" style="justify-content:flex-start;margin-top:14px">
-            <button type="submit" id="loginButton">Sign in</button>
+            <button type="submit" id="loginButton">Sign in</button><button type="button" id="forgotPassword" style="background:transparent;color:#653394;text-decoration:underline;padding:8px">Forgot password?</button>
           </div>
         </form>
         <div id="error" class="error"></div>
@@ -186,6 +186,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     </div>
   </section>
 
+  <section id="recoveryPanel" class="card hidden" style="max-width:620px;margin:0 auto 20px"><h2>Reset your password</h2><p class="muted" id="recoveryHint">Enter your registered staff email to receive a secure password-reset link.</p><form id="recoveryRequest"><label class="label" for="recoveryEmail">Registered staff email</label><input id="recoveryEmail" type="email" required autocomplete="email"><div class="row" style="margin-top:14px"><button type="submit" id="sendRecovery">Send reset link</button><button type="button" id="recoveryBack">Back to sign in</button></div></form><form id="recoverySet" class="hidden"><label class="label" for="recoveryPassword">New password</label><input id="recoveryPassword" type="password" autocomplete="new-password" minlength="8" required><label class="label" for="recoveryConfirm" style="margin-top:12px">Confirm new password</label><input id="recoveryConfirm" type="password" autocomplete="new-password" minlength="8" required><div class="row" style="margin-top:14px"><button type="submit" id="saveRecovery">Set new password</button><button type="button" id="recoveryCancel">Cancel and sign out</button></div></form><p id="recoveryMessage" role="status" aria-live="polite"></p></section>
   <section id="passwordChange" class="card hidden" style="max-width:620px;margin:0 auto 20px">
     <h2>Set your personal password</h2><p class="muted">Before using the tracker, please replace your temporary password with one of your own. Minimum 4 characters. For better protection, use 8 or more and do not reuse the temporary password.</p>
     <form id="changePasswordForm">
@@ -377,6 +378,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 'use strict';
 const URL_KG='https://rozrmwjjiloywuecwgps.supabase.co';
 const KEY_KG='sb_publishable_7mCe76UdAGXiM9smW-HwxA_q7LrcLjF';
+const recoveryHash=new URLSearchParams(location.hash.slice(1));
+const recoveryQuery=new URLSearchParams(location.search);
+let recoveryMode=recoveryHash.get('type')==='recovery'||recoveryQuery.get('recovery')==='1';
+let recoveryVerified=false;
 const db=window.supabase?.createClient(URL_KG, KEY_KG,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const $=id=>document.getElementById(id);
 const domains=[
@@ -420,7 +425,7 @@ $('changePasswordButton').disabled=true;$('passwordChangeError').textContent='';
 try{await check(await db.auth.updateUser({password}));$('passwordChange').classList.add('hidden');await bootstrap();}
 catch(err){$('passwordChangeError').textContent=err.message||'Could not update password';}
 finally{$('changePasswordButton').disabled=false;}}
-async function bootstrap(){if(!db)return; const {data:{user:u}}=await db.auth.getUser();if(!u)return;
+async function bootstrap(){if(!db||recoveryMode)return; const {data:{user:u}}=await db.auth.getUser();if(!u)return;
 try{
  const p=check(await db.from('kg_staff').select('user_id,email,display_name,role,active,must_change_password').eq('user_id',u.id).maybeSingle());
  if(!p||!p.active)throw new Error('This email is not approved for the KG tracker. Contact the administrator.');
@@ -1253,6 +1258,61 @@ async function exportProgressExcel() {
 
 $('progressExcel').onclick = exportProgressExcel;
 
-if(db)db.auth.getSession().then(({data})=>{if(data.session)bootstrap();}).catch(e=>$('error').textContent=e.message);
+
+function showRecovery(verified=false){
+ recoveryMode=true;recoveryVerified=verified;
+ $('login').classList.add('hidden');$('app').classList.add('hidden');$('passwordChange').classList.add('hidden');$('recoveryPanel').classList.remove('hidden');
+ $('recoveryRequest').classList.toggle('hidden',verified);$('recoverySet').classList.toggle('hidden',!verified);
+ $('recoveryHint').textContent=verified?'Choose a new password of at least eight characters.':'Enter your registered staff email to receive a secure password-reset link.';
+}
+function returnToLogin(){recoveryMode=false;recoveryVerified=false;$('recoveryPanel').classList.add('hidden');$('login').classList.remove('hidden');$('error').textContent='';$('password').value='';}
+$('forgotPassword').onclick=()=>{$('recoveryEmail').value=$('email').value;$('recoveryMessage').textContent='';showRecovery(false);$('recoveryEmail').focus();};
+$('recoveryBack').onclick=returnToLogin;
+$('recoveryRequest').onsubmit=async e=>{
+ e.preventDefault();if(!db){$('recoveryMessage').textContent='Authentication service unavailable. Try again.';return;}
+ const email=$('recoveryEmail').value.trim().toLowerCase(),btn=$('sendRecovery');btn.disabled=true;
+ $('recoveryMessage').textContent='Requesting reset link…';
+ try{
+  const redirectTo=location.origin+location.pathname+'?recovery=1';
+  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo});
+  if(error)throw error;
+  $('recoveryMessage').textContent='If this account is registered and email delivery is enabled, a reset link will arrive. Check your inbox and spam folder.';
+ }catch(error){$('recoveryMessage').textContent='Unable to request reset link. Please try again later or contact the school administrator.';}
+ finally{btn.disabled=false;}
+};
+$('recoverySet').onsubmit=async e=>{
+ e.preventDefault();if(!db||!recoveryVerified)return;
+ const password=$('recoveryPassword').value,confirm=$('recoveryConfirm').value;
+ if(password.length<8||password!==confirm){$('recoveryMessage').textContent='Use at least eight characters and enter matching passwords.';return;}
+ const btn=$('saveRecovery');btn.disabled=true;
+ try{
+  const {data,error}=await db.auth.getUser();if(error||!data.user)throw Error('Reset session expired. Request a new link.');
+  const staff=check(await db.from('kg_staff').select('active').eq('user_id',data.user.id).maybeSingle());
+  if(!staff?.active)throw Error('This account is not approved for the tracker.');
+  check(await db.auth.updateUser({password}));
+  await db.auth.signOut({scope:'local'});
+  $('recoveryPassword').value='';$('recoveryConfirm').value='';
+  history.replaceState(null,'',location.pathname);
+  returnToLogin();$('error').textContent='Password updated. Sign in with your new password.';
+ }catch(error){$('recoveryMessage').textContent=error.message||'Unable to update password.';}
+ finally{btn.disabled=false;}
+};
+$('recoveryCancel').onclick=async()=>{if(db)await db.auth.signOut({scope:'local'});history.replaceState(null,'',location.pathname);returnToLogin();};
+if(db){
+ db.auth.onAuthStateChange((event,session)=>{
+  if(event==='PASSWORD_RECOVERY'&&session){showRecovery(true);$('recoveryMessage').textContent='';history.replaceState(null,'',location.pathname);}
+ });
+ if(recoveryMode){showRecovery(false);$('recoveryMessage').textContent='Checking password-reset link…';}
+ db.auth.getSession().then(({data,error})=>{
+  if(recoveryMode){
+   if(recoveryVerified)return;
+   // Only a recovery event may unlock the new password form.
+   $('recoveryMessage').textContent='If the reset link is expired or invalid, request a new one.';
+   return;
+  }
+  if(!error&&data.session)bootstrap();
+ }).catch(()=>{$('error').textContent='Authentication service unavailable.';});
+}
+
 </script>
 </body></html>
