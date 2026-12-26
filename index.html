@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UPS KG Monthly Baseline Tracker — Live Interface</title>
+<title>UPS KG Baseline Tracker</title>
 <style>
 :root{
   --bg:#f4f2f8;
@@ -134,6 +134,28 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #progressScores .score-select:focus{outline:2px solid var(--primary);outline-offset:1px}
 #progressScores .score-select[aria-invalid=true]{outline-color:var(--danger);background:var(--r1)}
 #progressDetails{max-width:900px;margin:0 auto}
+/* Unified KG portal */
+:root{--bg:#f4eef9;--primary:#63348a;--primary-2:#7841a6;--line:#e2d7ed;--text:#30233c;--muted:#71647f}
+body.portal-active>.header{display:none}body.portal-active>main{max-width:none;padding:0}
+#app{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr);align-items:start}
+.kg-side{position:sticky;top:0;height:100dvh;overflow:auto;background:linear-gradient(165deg,#341048,#50206f);padding:22px 14px;color:white;display:flex;flex-direction:column;gap:6px}
+.kg-brand{display:flex;gap:11px;align-items:center;text-align:left;color:white;background:none;box-shadow:none;padding:8px 4px 20px;border-bottom:1px solid #ffffff35;border-radius:0;margin-bottom:8px}
+.kg-brand svg{width:38px;height:38px;flex:none}.kg-brand strong{display:block;font-size:17px;line-height:1.25}.kg-brand small{display:block;color:#e4d5f0;font-size:11px;margin-top:4px}
+.kg-side button.kg-nav{display:flex;align-items:center;gap:12px;text-align:left;background:transparent;box-shadow:none;padding:12px;color:#fff;font-weight:600;line-height:1.3}.kg-side .kg-nav:hover,.kg-side .kg-nav.active{background:linear-gradient(100deg,#7942a7,#9855c5)}
+.kg-side svg,.kg-icon svg{width:21px;height:21px;flex:none;stroke-width:1.8}.kg-side #logout{margin-top:auto}
+.kg-main{min-width:0;padding:22px;max-width:1800px;width:100%;margin:auto}.kg-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.kg-top h1{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:0;color:#431c65}.kg-top p{margin:4px 0 0;color:var(--muted)}.kg-profile{display:flex;gap:10px;align-items:center}.kg-profile .kg-icon{border-radius:50%}.kg-profile #staffName{font-weight:700}
+.kg-filters{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin-bottom:16px}.kg-filters label{min-width:140px;flex:1;max-width:245px}.kg-filters input,.kg-filters select{min-height:40px}.kg-filters #kgLoad{margin-left:auto}
+.kg-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}.kg-kpi{display:flex;align-items:center;gap:13px;padding:17px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 3px 10px #30154a07;min-width:0;text-align:left;color:var(--text)}.kg-kpi .kg-icon{flex:none}.kg-kpi strong{display:block;font-size:25px;color:#431c65;line-height:1.2}.kg-kpi span{display:block;font-size:13px}.kg-kpi small{display:block;color:var(--muted)}
+.kg-icon{display:grid;place-items:center;background:#f1e6fa;color:#713a99;width:46px;height:46px;border-radius:12px}.kg-icon svg{width:25px;height:25px}
+.kg-dashboard-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}.kg-dashboard-grid>.card{margin:0}.kg-dashboard-grid h2,.kg-task h2,.kg-account h2{margin:0 0 12px;color:#4a226b;font-size:19px}.kg-classbar{padding:9px 0;display:grid;grid-template-columns:125px minmax(0,1fr);gap:12px;align-items:center}.kg-classbar small{display:block;color:var(--muted)}.kg-meter{height:14px;background:#eadcf5;border-radius:30px;overflow:hidden}.kg-meter>span{height:100%;display:block;background:linear-gradient(90deg,#6b368e,#9a62c9);border-radius:30px}.kg-meter-label{display:flex;justify-content:space-between;font-size:12px;margin:0 0 5px;color:#655275}.kg-task-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}.kg-task{margin:0;display:flex;flex-direction:column;gap:10px}.kg-task-head{display:flex;gap:10px;align-items:center}.kg-task-head h2{margin:0}.kg-task p{margin:0;color:var(--muted)}.kg-task .row{margin-top:auto}.kg-table{width:100%;border-collapse:collapse;font-size:13px}.kg-table th,.kg-table td{text-align:left;padding:11px 9px;border-bottom:1px solid #eee6f4;vertical-align:middle;overflow-wrap:anywhere}.kg-table th{color:#4a226b;background:#eee3f8;font-weight:700}.kg-table tr:last-child td{border:0}.kg-table button{padding:7px 11px;font-size:12px;white-space:nowrap}.kg-scroll{overflow:auto;border:1px solid var(--line);border-radius:10px}.kg-state{display:inline-block;font-weight:700;font-size:11px;padding:4px 8px;border-radius:20px;background:#eee9f2;color:#655777;white-space:nowrap}.kg-state.done{background:#e2f5e8;color:#22683e}.kg-state.partial{background:#fff0ce;color:#83580c}.kg-state.review{background:#e8d8fa;color:#5c2d80}.kg-domain{margin:14px 0}.kg-domain-stack{display:flex;overflow:hidden;height:26px;border-radius:5px;background:#f0edf2}.kg-domain-stack span{display:flex;align-items:center;justify-content:center;font-size:11px;min-width:0;overflow:hidden;color:#fff}.kg-domain-stack span:nth-child(2){background:#b689e3;color:#321742}.kg-domain-stack span:nth-child(3){background:#e6dcef;color:#432e59}.kg-domain-stack span:first-child{background:#6d3099}
+.kg-account .kg-filters input,.kg-account .kg-filters select{max-width:270px}.kg-account .kg-filters input{flex:1;min-width:180px}.kg-account .kg-filters select{width:auto}
+.kg-dialog{width:min(490px,calc(100% - 24px));border:1px solid var(--line);border-radius:15px;padding:24px;box-shadow:0 16px 60px #220c4150}.kg-dialog::backdrop{background:#27143877}.kg-dialog h2{color:#4a226b;margin:0 38px 12px 0}.kg-x{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;padding:0;background:#f0e9f6;color:#63348a;box-shadow:none;font-size:20px}.kg-dialog .row{justify-content:flex-end;margin-top:15px}
+#kgDashboard .kg-note{color:var(--muted);font-size:12px;margin:13px 0}.kg-work-title{font-size:23px;color:#4a226b;margin:0 0 12px}.kg-main>.card{max-width:100%;min-width:0}.kg-main .toolbar{grid-template-columns:repeat(4,minmax(130px,1fr))}.kg-mobile{display:none}
+@media(max-width:1120px){#app{grid-template-columns:205px minmax(0,1fr)}.kg-main{padding:16px}.kg-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kg-dashboard-grid{grid-template-columns:1fr}.kg-task-grid{grid-template-columns:1fr}.kg-main .toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#app{display:block}.kg-side{position:relative;height:auto;padding:10px;display:flex;flex-direction:row;overflow-x:auto;gap:6px;align-items:center}.kg-brand{padding:6px;margin:0;border:0;min-width:160px}.kg-brand strong{font-size:13px}.kg-brand small{display:none}.kg-brand svg{width:27px;height:27px}.kg-side .kg-nav{flex:none;white-space:nowrap;padding:10px}.kg-side #logout{margin:0}.kg-main{padding:12px}.kg-kpi{padding:11px;gap:8px}.kg-kpi .kg-icon{width:34px;height:34px}.kg-kpi strong{font-size:22px}.kg-filters #kgLoad{margin:0}.kg-classbar{grid-template-columns:105px minmax(0,1fr)}.kg-main .toolbar{grid-template-columns:1fr}.kg-table{min-width:550px}.kg-top{gap:12px}}
+@media print{.kg-side,.kg-filters,.kg-top .kg-profile,button{display:none!important}#app{display:block}.kg-main{padding:0}.card{box-shadow:none;break-inside:avoid}}
+
 </style>
 </head>
 <body>
@@ -164,58 +186,43 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
         </form>
         <div id="error" class="error"></div>
       </div>
-      <div class="info-panel">
-        <h3>Authorized school staff</h3>
-        <div class="inline-pills">
-          <span class="pill">KG1 Camel · Ms. Gisel Santiago</span>
-          <span class="pill">KG2 Oryx · Ms. Regina Vera Oracion</span>
-          <span class="pill">KG2 Falcon · Ms. Lee Ann Sison</span>
-          <span class="pill">Super Admin · Mr. Joshua Rey Aguinado</span>
-        </div>
-        <div class="aux-note" style="margin-top:14px">
-          <strong>Live tracker features</strong>
-          <ul style="margin:8px 0 0 18px;padding:0">
-            <li>Cleaner professional layout and clearer reporting sections</li>
-            <li>Color-coded rating cells for quicker visual checking</li>
-            <li>Domain filters for easier scoring and review</li>
-            <li>Class and individual graphs with summary cards</li>
-            <li>Export CSV and Print Report actions for demo reporting</li>
-          </ul>
-        </div>
-      </div>
+      <div class="info-panel"><h3>Universal Philippine School</h3><p class="muted">Kindergarten developmental assessment, monthly progress and term progress reporting.</p><div class="aux-note"><strong>Authorized staff only</strong><p>Sign in with your school-approved account. If you cannot access your account, contact your Superadmin or use Forgot password.</p></div></div>
     </div>
   </section>
 
   <section id="recoveryPanel" class="card hidden" style="max-width:620px;margin:0 auto 20px"><h2>Reset your password</h2><p class="muted" id="recoveryHint">Enter your registered staff email to receive a secure password-reset link.</p><form id="recoveryRequest"><label class="label" for="recoveryEmail">Registered staff email</label><input id="recoveryEmail" type="email" required autocomplete="email"><div class="row" style="margin-top:14px"><button type="submit" id="sendRecovery">Send reset link</button><button type="button" id="recoveryBack">Back to sign in</button></div></form><form id="recoverySet" class="hidden"><label class="label" for="recoveryPassword">New password</label><input id="recoveryPassword" type="password" autocomplete="new-password" minlength="8" required><label class="label" for="recoveryConfirm" style="margin-top:12px">Confirm new password</label><input id="recoveryConfirm" type="password" autocomplete="new-password" minlength="8" required><div class="row" style="margin-top:14px"><button type="submit" id="saveRecovery">Set new password</button><button type="button" id="recoveryCancel">Cancel and sign out</button></div></form><p id="recoveryMessage" role="status" aria-live="polite"></p></section>
   <section id="passwordChange" class="card hidden" style="max-width:620px;margin:0 auto 20px">
-    <h2>Set your personal password</h2><p class="muted">Before using the tracker, please replace your temporary password with one of your own. Minimum 4 characters. For better protection, use 8 or more and do not reuse the temporary password.</p>
+    <h2>Set your personal password</h2><p class="muted">Before using the tracker, please replace your temporary password with one of your own. Use at least 8 characters and do not reuse your temporary password.</p>
     <form id="changePasswordForm">
-      <label class="label" for="newPassword">New password</label><input type="password" id="newPassword" autocomplete="new-password" minlength="4" required>
-      <label class="label" for="confirmPassword" style="margin-top:12px">Confirm new password</label><input type="password" id="confirmPassword" autocomplete="new-password" minlength="4" required>
-      <div style="margin-top:14px"><button type="submit" id="changePasswordButton">Change password and continue</button></div>
+      <label class="label" for="newPassword">New password</label><input type="password" id="newPassword" autocomplete="new-password" minlength="8" required>
+      <label class="label" for="confirmPassword" style="margin-top:12px">Confirm new password</label><input type="password" id="confirmPassword" autocomplete="new-password" minlength="8" required>
+      <div style="margin-top:14px"><button type="submit" id="changePasswordButton">Update password</button> <button type="button" id="kgPasswordSignOut" class="ghost">Sign out</button></div>
     </form>
     <p id="passwordChangeError" class="error" role="alert"></p>
   </section>
   <section id="app" class="hidden">
-    <section class="card">
-      <div class="row">
-        <div>
-          <div class="kicker">Current user</div>
-          <h2 id="staffName" style="margin:6px 0 4px"></h2>
-          <div class="chips"><span id="userRole" class="pill"></span></div>
-        </div>
-        <div class="row" style="gap:10px">
-          <button id="progressOpen" type="button">Progress Report Entry</button>
-          <button id="printBtn" class="ghost">Print report</button>
-          <button id="logout" class="secondary">Sign out</button>
-        </div>
-      </div>
-      <div class="aux-note">
-        <strong>Demonstration notice:</strong> Learner names in this demo are synthetic placeholders. Scores are saved to Supabase. Your access is restricted by your assigned class and role.
-      </div>
-    </section>
+<aside class="kg-side" aria-label="Tracker navigation">
+ <button class="kg-brand" data-view="dashboard"><img alt="UPS school logo" src="data:image/png;base64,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" style="width:42px;height:42px;object-fit:contain;flex:none"><span><strong>UPS KG<br>Baseline Tracker</strong><small>Universal Philippine School</small></span></button>
+ <button class="kg-nav active" data-view="dashboard"><span data-icon="home"></span>Dashboard</button>
+ <button class="kg-nav" data-view="class" id="kgMyClass"><span data-icon="users"></span>My Class</button>
+ <button class="kg-nav" data-view="baseline"><span data-icon="clipboard"></span>Baseline Assessment</button>
+ <button class="kg-nav" data-view="monthly"><span data-icon="chart"></span>Monthly Progress</button>
+ <button class="kg-nav" data-view="progress"><span data-icon="file"></span>Progress Report Entry</button>
+ <button class="kg-nav" data-view="reports"><span data-icon="chart"></span>Reports &amp; Analytics</button>
+ <button class="kg-nav" data-view="student"><span data-icon="users"></span>Student Progress</button>
+ <button class="kg-nav hidden" data-view="review" id="kgReviewNav"><span data-icon="check"></span>Assessment Review</button>
+ <button class="kg-nav hidden" data-view="accounts" id="kgAccountNav"><span data-icon="lock"></span>Teacher Accounts</button>
+ <button class="kg-nav" id="logout"><span data-icon="exit"></span>Sign Out</button>
+</aside>
+<div class="kg-main">
+ <div class="kg-top"><div><h1 id="kgPageTitle">KG Baseline Tracker</h1><p id="kgPageSubtitle">Dashboard</p></div><div class="kg-profile"><span class="kg-icon" data-icon="users"></span><div><div id="staffName"></div><span id="userRole" class="small muted"></span></div></div></div>
+ <div class="kg-filters" id="kgFilterBar"><label><span class="label">Academic year</span><select id="kgYear"></select></label><label><span class="label">Term (progress report)</span><select id="kgTerm"><option value="1">Term 1</option><option value="2">Term 2</option><option value="3">Term 3</option></select></label><label><span class="label">Monthly assessment</span><select id="kgMonth"></select></label><button class="ghost" id="kgLoad">Refresh dashboard</button></div>
+ <section id="kgDashboard"><p id="kgDashMessage" role="status">Loading dashboard…</p><div id="kgDashContent"></div></section>
+ <section id="kgAccounts" class="card kg-account hidden"><h2>Teacher Accounts</h2><p class="muted">Manage access and password recovery. Passwords are never displayed.</p><div class="kg-filters"><input id="kgAccountSearch" type="search" placeholder="Search teachers…" aria-label="Search teachers"><select id="kgAccountClass" aria-label="Filter teachers by class"><option value="">All classes</option></select><select id="kgAccountStatus" aria-label="Filter account status"><option value="">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option><option value="required">Password change required</option></select><button class="ghost" id="kgAccountRefresh">Refresh list</button></div><p id="kgAccountMessage" role="status"></p><div class="kg-scroll"><table class="kg-table"><thead><tr><th>Teacher</th><th>Email</th><th>Assigned class</th><th>Status</th><th>Password</th><th>Action</th></tr></thead><tbody id="kgAccountRows"></tbody></table></div></section>
+ <dialog id="kgResetDialog" class="kg-dialog" aria-labelledby="kgResetTitle"><button class="kg-x" type="button" id="kgResetClose" aria-label="Close">×</button><h2 id="kgResetTitle">Reset teacher password?</h2><p id="kgResetName"></p><p>The teacher must create a new personal password at their next sign-in.</p><form id="kgResetForm"><label class="label" for="kgResetPassword">School initial password</label><input type="password" id="kgResetPassword" autocomplete="new-password" required minlength="8" maxlength="72"><p class="small muted">Enter the school's temporary password. Never share it publicly.</p><p id="kgResetMessage" role="status"></p><div class="row"><button type="button" class="ghost" id="kgResetCancel">Cancel</button><button type="submit" id="kgResetConfirm">Reset password</button></div></form></dialog>
+ <div id="kgWorkActions" class="row hidden" style="justify-content:flex-end;margin-bottom:12px"><label style="min-width:180px"><span class="label">Class</span><select id="kgWorkClass"></select></label><label style="min-width:170px"><span class="label">Assessment period</span><select id="kgWorkPeriod"></select></label><button id="progressOpen" type="button">Progress Report Entry</button><button id="printBtn" class="ghost">Print report</button></div>
 
-    <section class="card">
+    <section id="kgEntry" class="card hidden">
       <div class="section-title">
         <h2>1. Whole-class assessment entry</h2>
         <span class="pill">Rows = students · Columns = indicators</span>
@@ -267,7 +274,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
       </div>
     </section>
 
-    <section class="card">
+    <section id="kgClassReport" class="card hidden">
       <div class="section-title">
         <h2>2. Monthly class report</h2>
         <span class="pill">Automatic summary</span>
@@ -295,7 +302,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
       </div>
     </section>
 
-    <section class="card">
+    <section id="kgStudentReport" class="card hidden">
       <div class="section-title">
         <h2>3. Individual student report</h2>
         <span class="pill">Teacher-friendly review</span>
@@ -326,6 +333,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
       <div class="admin-grid" id="adminsummary"></div><h3 style="margin:22px 0 8px">Assessment review · Selected class and month</h3><p class="muted small">Select the class in Section 1 and the review period below. Approve submitted assessments or reopen a submitted/approved assessment for correction. Actions are recorded in the live database.</p><div class="row" style="justify-content:flex-start;align-items:flex-end;margin:12px 0"><div style="min-width:220px"><label class="label" for="adminReviewMonth">Review period</label><select id="adminReviewMonth"></select></div><button id="reviewReload" class="ghost" type="button">Refresh review list</button><span id="reviewMessage" class="muted small" role="status"></span></div><div style="overflow:auto;border:1px solid var(--line);border-radius:12px"><table class="mini-table" style="margin:0;width:100%"><thead><tr><th>Student</th><th>Status</th><th>Indicators rated</th><th>Action</th></tr></thead><tbody id="reviewRows"></tbody></table></div>
       <p class="footer-note" style="margin-top:12px">This view summarizes currently loaded school records. Only authorized staff can access student data.</p>
     </section>
+  </div>
   </section>
 
     <dialog id="progressDialog" class="card" aria-labelledby="progressTitle">
@@ -411,18 +419,16 @@ function valuesFor(studentId,pId){return indicators.map(i=>getVal(studentId,pId,
 function sectionData(pId){let nums=[],rated=0,met=0,byD=domains.map(()=>[]);students.forEach(s=>indicators.forEach(i=>{const v=getVal(s.id,pId,i.id);if(v!=null){nums.push(v);rated++;if(v>=3)met++;byD[i.domain_id-1].push(v);}}));return{count:students.length,rated,coverage:students.length*indicators.length?100*rated/(students.length*indicators.length):null,mean:av(nums),meetingPct:rated?100*met/rated:null,byDomain:byD.map(av)}}
 async function login(e){e.preventDefault();if(!db){$('error').textContent='Supabase library could not load. Check your internet connection.';return;}
 const email=$('email').value.trim().toLowerCase();
-const allowedEmails=['giselsantiagoupsteacher@gmail.com','reginaoracion.upsteacher@gmail.com','leeannsisonupstecher@gmail.com','joshua.aguinaldo.upsteacher@gmail.com'];
-if(!allowedEmails.includes(email)){$('error').textContent='This email is not authorized for the KG tracker.';return;}
 $('error').textContent='';$('loginButton').disabled=true;
 try{await check(await db.auth.signInWithPassword({email,password:$('password').value}));await bootstrap();if(!$('login').classList.contains('hidden'))throw new Error('Sign-in completed but the dashboard did not open. Please retry or contact the administrator.');$('password').value='';}
 catch(err){$('error').textContent='Sign-in problem: '+(err.message||'Unable to open dashboard');$('error').style.display='block';$('login').classList.remove('hidden');console.error('KG sign-in',err);}finally{$('loginButton').disabled=false;}}
 async function changeInitialPassword(e){e.preventDefault();
 const password=$('newPassword').value,confirm=$('confirmPassword').value;
-if(password.length<4){$('passwordChangeError').textContent='Use at least four characters.';return;}
+if(password.length<8){$('passwordChangeError').textContent='Use at least eight characters.';return;}
 if(password!==confirm){$('passwordChangeError').textContent='Passwords do not match.';return;}
-if(password==='ups123'){$('passwordChangeError').textContent='Choose a password different from the temporary password.';return;}
+
 $('changePasswordButton').disabled=true;$('passwordChangeError').textContent='';
-try{await check(await db.auth.updateUser({password}));$('passwordChange').classList.add('hidden');await bootstrap();}
+try{await check(await db.auth.updateUser({password}));await db.auth.signOut({scope:'local'});$('newPassword').value='';$('confirmPassword').value='';$('passwordChange').classList.add('hidden');returnToLogin();$('error').textContent='Password updated. Sign in with your new password.';}
 catch(err){$('passwordChangeError').textContent=err.message||'Could not update password';}
 finally{$('changePasswordButton').disabled=false;}}
 async function bootstrap(){if(!db||recoveryMode)return; const {data:{user:u}}=await db.auth.getUser();if(!u)return;
@@ -430,19 +436,19 @@ try{
  const p=check(await db.from('kg_staff').select('user_id,email,display_name,role,active,must_change_password').eq('user_id',u.id).maybeSingle());
  if(!p||!p.active)throw new Error('This email is not approved for the KG tracker. Contact the administrator.');
  user=u;profile=p;
- if(p.must_change_password){$('login').classList.add('hidden');$('app').classList.add('hidden');$('passwordChange').classList.remove('hidden');return;}
+ if(p.must_change_password){document.body.classList.remove('portal-active');$('login').classList.add('hidden');$('app').classList.add('hidden');$('passwordChange').classList.remove('hidden');return;}
  $('passwordChange').classList.add('hidden');
- const allSections=check(await db.from('kg_sections').select('id,level,name,academic_year_id').order('level').order('name'));
+ const allSections=check(await db.from('kg_sections').select('id,level,name,academic_year_id').eq('active',true).order('level').order('name'));
  sections=allSections;
  if(!sections.length)throw new Error('No assigned KG sections were found.');
  periods=check(await db.from('kg_assessment_periods').select('id,label,kind,month_start,status,academic_year_id').order('starts_on'));
  $('login').classList.add('hidden');$('app').classList.remove('hidden');$('staffName').textContent=profile.display_name;
  $('userRole').textContent=profile.role==='super_admin'?'Super Admin · All KG Sections':profile.role==='supervisor'?'Supervisor · All KG Sections':'Teacher · Assigned KG Section';
  setopts($('section'),sections,s=>s.level+' '+s.name,s=>s.id);
- $('admin').classList.toggle('hidden',profile.role==='teacher');
+ $('admin').classList.add('hidden');
 
- await loadSection();
-}catch(err){$('error').textContent=err.message||String(err);$('app').classList.add('hidden');$('login').classList.remove('hidden');}}
+ await loadSection(); await kgSetup();
+}catch(err){document.body.classList.remove('portal-active');$('error').textContent=err.message||String(err);$('app').classList.add('hidden');$('login').classList.remove('hidden');}}
 async function loadSection(){const previousPeriod=$('month').value,previousStudent=$('studentSelect').value;const token=++loadToken,statusId=$('section').value; currentSection=sections.find(s=>s.id===statusId);if(!currentSection)return;
 status('Loading class...');try{
  const [enrollRows,indRows]=await Promise.all([
@@ -464,7 +470,7 @@ status('Loading class...');try{
  if(eids.length){const asses=check(await db.from('kg_assessments').select('id,enrollment_id,period_id,status').in('enrollment_id',eids));
  if(token!==loadToken)return;
  asses.forEach(a=>assessments[a.enrollment_id+'|'+a.period_id]=a);
- const aids=asses.map(a=>a.id);if(aids.length){const rr=check(await db.from('kg_ratings').select('id,assessment_id,indicator_id,rating').in('assessment_id',aids)); const map=new Map(asses.map(a=>[a.id,a]));rr.filter(r=>map.has(r.assessment_id)).forEach(r=>{const a=map.get(r.assessment_id);const s=students.find(s=>s.enrollment_id===a.enrollment_id);if(s)ratings[cellKey(s.id,a.period_id,r.indicator_id)]=r;});}}
+ const aids=asses.map(a=>a.id);if(aids.length){const rr=[];for(let i=0;i<aids.length;i+=60){const chunk=aids.slice(i,i+60);rr.push(...await kgFetch(()=>db.from('kg_ratings').select('id,assessment_id,indicator_id,rating').in('assessment_id',chunk).order('id')));} const map=new Map(asses.map(a=>[a.id,a]));rr.filter(r=>map.has(r.assessment_id)).forEach(r=>{const a=map.get(r.assessment_id);const s=students.find(s=>s.enrollment_id===a.enrollment_id);if(s)ratings[cellKey(s.id,a.period_id,r.indicator_id)]=r;});}}
  status('Live data loaded');activeDomain='all';render();
  }catch(err){status(err.message||String(err),true);}}
 function buildTabs(){const tabs=$('domainTabs');tabs.replaceChildren();const definitions=[['all','All 30 indicators'],...domains.map((d,i)=>[String(i+1),d.short])];definitions.forEach(([id,label])=>{const b=document.createElement('button');b.className='domain-btn '+(activeDomain===id?'active':'');b.textContent=label;b.onclick=()=>{activeDomain=id;render();};tabs.append(b);});}
@@ -596,7 +602,7 @@ renderReviewList();renderTable();renderReports();
 }catch(err){$('reviewMessage').textContent='Unable to update assessment: '+(err.message||err);}
 finally{button.disabled=false;}}
 
-function render(){buildTabs();renderTable();const selected=$('month').value; if($('classReportMonth').value!==selected)$('classReportMonth').value=selected;if($('studentReportMonth').value!==selected)$('studentReportMonth').value=selected;const label=currentSection?currentSection.level+' '+currentSection.name:'Current class';$('classReportContext').textContent=label;$('studentReportContext').textContent=label;renderReports();$('submitAll').disabled=per()?.status!=='open';}
+function render(){if(typeof kgSyncWork==='function'&&$('kgWorkClass'))kgSyncWork();buildTabs();renderTable();const selected=$('month').value; if($('classReportMonth').value!==selected)$('classReportMonth').value=selected;if($('studentReportMonth').value!==selected)$('studentReportMonth').value=selected;const label=currentSection?currentSection.level+' '+currentSection.name:'Current class';$('classReportContext').textContent=label;$('studentReportContext').textContent=label;renderReports();$('submitAll').disabled=per()?.status!=='open';}
 function downloadCsv(filename,rows){const csv=rows.map(r=>r.map(v=>{let s=String(v??'');if(/^[=+@-]/.test(s))s="'"+s;return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function exportGrid(){if(!currentSection)return;const pId=periodId(),hdr=['Learner',...indicators.map(i=>i.code+' '+i.title),'Monthly mean'];const rows=[hdr,...students.map(s=>[s.name,...indicators.map(i=>getVal(s.id,pId,i.id)??''),fmt(av(valuesFor(s.id,pId)))])];downloadCsv('UPS_KG_'+currentSection.level+'_'+currentSection.name+'_'+(per()?.label||'month')+'_scores.csv',rows);}
 function exportSummary(){const d=sectionData(periodId());downloadCsv('UPS_KG_'+currentSection.level+'_'+currentSection.name+'_'+(per()?.label||'month')+'_summary.csv',[['Class',currentSection.level+' '+currentSection.name],['Period',per()?.label],['Learners',d.count],['Ratings',d.rated],['Coverage %',fmt(d.coverage)],['Observed mean',fmt(d.mean)],['Meeting/Extending %',fmt(d.meetingPct)],[],['Domain','Mean'],...domains.map((dom,i)=>[dom.name,fmt(d.byDomain[i])])]);}
@@ -1260,12 +1266,13 @@ $('progressExcel').onclick = exportProgressExcel;
 
 
 function showRecovery(verified=false){
+ document.body.classList.remove('portal-active');
  recoveryMode=true;recoveryVerified=verified;
  $('login').classList.add('hidden');$('app').classList.add('hidden');$('passwordChange').classList.add('hidden');$('recoveryPanel').classList.remove('hidden');
  $('recoveryRequest').classList.toggle('hidden',verified);$('recoverySet').classList.toggle('hidden',!verified);
  $('recoveryHint').textContent=verified?'Choose a new password of at least eight characters.':'Enter your registered staff email to receive a secure password-reset link.';
 }
-function returnToLogin(){recoveryMode=false;recoveryVerified=false;$('recoveryPanel').classList.add('hidden');$('login').classList.remove('hidden');$('error').textContent='';$('password').value='';}
+function returnToLogin(){document.body.classList.remove('portal-active');recoveryMode=false;recoveryVerified=false;$('recoveryPanel').classList.add('hidden');$('login').classList.remove('hidden');$('error').textContent='';$('password').value='';}
 $('forgotPassword').onclick=()=>{$('recoveryEmail').value=$('email').value;$('recoveryMessage').textContent='';showRecovery(false);$('recoveryEmail').focus();};
 $('recoveryBack').onclick=returnToLogin;
 $('recoveryRequest').onsubmit=async e=>{
@@ -1298,8 +1305,108 @@ $('recoverySet').onsubmit=async e=>{
  finally{btn.disabled=false;}
 };
 $('recoveryCancel').onclick=async()=>{if(db)await db.auth.signOut({scope:'local'});history.replaceState(null,'',location.pathname);returnToLogin();};
+/* Dashboard: derives counts exclusively from authorized, saved school data. */
+const kgPaths={home:'M3 10l9-7 9 7v11h-6v-7H9v7H3z',school:'M12 2l9 4v7c0 4-4 7-9 9-5-2-9-5-9-9V6z M7 8h5v8H7z M12 8h5v8h-5',users:'M15 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M17 15a4 4 0 0 1 5 4v2 M8.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M16 3a4 4 0 0 1 0 8',clipboard:'M8 4H5a2 2 0 0 0-2 2v15h18V6a2 2 0 0 0-2-2h-3 M8 2h8v5H8z M7 12h10 M7 16h10',chart:'M3 3v18h18 M7 17v-5 M12 17V8 M17 17V4',file:'M5 2h9l5 5v15H5z M14 2v6h5 M8 12h8 M8 16h8',check:'M3 12l6 6L21 6',lock:'M5 11h14v11H5z M8 11V7a4 4 0 0 1 8 0v4 M12 15v3',exit:'M9 4H3v16h6 M12 8l5 4-5 4 M7 12h14',clock:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20 M12 6v6l4 2'};
+function kgIcon(name){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="'+(kgPaths[name]||kgPaths.file)+'"/></svg>'}
+document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=kgIcon(e.dataset.icon));
+let kgView='dashboard',kgDashToken=0,kgDashData=[],kgAccounts=[],kgAssignments=[],kgResetTarget=null,kgAccountToken=0;
+const kgName=s=>s.level+' '+s.name;
+const kgPercent=(n,d)=>d?Math.round(n*100/d):0;
+const kgState=(text,kind='')=>'<span class="kg-state '+kind+'">'+esc(text)+'</span>';
+const kgCompletion=(n,d)=>d===0?kgState('No students'):n===d?kgState('Completed','done'):n>0?kgState(n+'/'+d,'partial'):kgState('Not started');
+const kgMeter=(n,d)=>'<div class="kg-meter-label"><span>'+n+' / '+d+'</span><b>'+(d?kgPercent(n,d)+'%':'—')+'</b></div><div class="kg-meter"><span style="width:'+kgPercent(n,d)+'%"></span></div>';
+const kgKpi=(name,value,icon,detail='',action='')=>'<'+(action?'button type="button" data-view="'+action+'"':'div')+' class="kg-kpi"><span class="kg-icon">'+kgIcon(icon)+'</span><div><span>'+esc(name)+'</span><strong>'+esc(value)+'</strong><small>'+esc(detail)+'</small></div></'+(action?'button':'div')+'>';
+const kgPeriodList=()=>periods.filter(p=>p.academic_year_id===$('kgYear').value);
+function kgSetMonths(){let old=$('kgMonth').value;let ps=kgPeriodList().filter(p=>p.kind==='monthly');setopts($('kgMonth'),ps,p=>p.label,p=>p.id);if(ps.some(p=>p.id===old))$('kgMonth').value=old;else{let today=new Date().toISOString().slice(0,10);let p=ps.filter(p=>p.month_start&&p.month_start<=today).at(-1)||ps[0];if(p)$('kgMonth').value=p.id;}}
+async function kgFetch(query){let all=[];for(let start=0;;start+=500){let rows=check(await query().range(start,start+499));all.push(...rows);if(rows.length<500)return all;}}
+async function kgSetup(){
+ document.body.classList.add('portal-active');
+ $('kgMyClass').classList.toggle('hidden',profile.role!=='teacher');
+ $('kgReviewNav').classList.toggle('hidden',profile.role==='teacher');$('kgAccountNav').classList.toggle('hidden',profile.role!=='super_admin');
+ const years=check(await db.from('kg_academic_years').select('*'));
+ const ids=[...new Set(sections.map(s=>s.academic_year_id))];setopts($('kgYear'),ids,id=>{let y=years.find(x=>x.id===id);return y?.label||y?.name||y?.school_year||'Academic year 2026–2027'},id=>id);
+ $('kgYear').value=currentSection?.academic_year_id||ids[0];kgSetMonths();
+ await kgNavigate('dashboard');
+}
+async function kgLoadDashboard(){
+ const token=++kgDashToken;$('kgDashMessage').textContent='Loading saved assessment records…';$('kgDashContent').replaceChildren();
+ try{
+ const scoped=sections.filter(s=>s.academic_year_id===$('kgYear').value),ps=kgPeriodList(),baseline=ps.find(p=>p.kind==='baseline'),monthly=ps.find(p=>p.id===$('kgMonth').value),term=Number($('kgTerm').value);
+ const periodIds=[baseline?.id,monthly?.id].filter(Boolean);
+ const results=await Promise.all(scoped.map(async s=>{
+ const [ens,inds]=await Promise.all([kgFetch(()=>db.from('kg_enrollments').select('id,student_id,kg_students(full_name)').eq('section_id',s.id).eq('active',true).order('id')),kgFetch(()=>db.from('kg_indicators').select('id,domain_id').eq('level',s.level).order('id'))]);
+ let ar=[],pr=[],rr=[];const ids=ens.map(e=>e.id);
+ for(let i=0;i<ids.length;i+=70){let chunk=ids.slice(i,i+70);if(periodIds.length)ar.push(...await kgFetch(()=>db.from('kg_assessments').select('id,enrollment_id,period_id,status').in('enrollment_id',chunk).in('period_id',periodIds).order('id')));pr.push(...await kgFetch(()=>db.from('kg_progress_reports').select('enrollment_id,ratings,remarks,attendance').in('enrollment_id',chunk).eq('term',term).order('enrollment_id')));}
+ for(let i=0;i<ar.length;i+=70){let chunk=ar.slice(i,i+70).map(a=>a.id);rr.push(...await kgFetch(()=>db.from('kg_ratings').select('id,assessment_id,indicator_id,rating').in('assessment_id',chunk).order('id')));}
+ const valid=new Map(inds.map(i=>[i.id,i.domain_id])),ratingByAssessment=new Map();for(const r of rr){if(r.rating==null||!valid.has(r.indicator_id))continue;if(!ratingByAssessment.has(r.assessment_id))ratingByAssessment.set(r.assessment_id,new Map());ratingByAssessment.get(r.assessment_id).set(r.indicator_id,Number(r.rating));}
+ const aMap=new Map(ar.map(a=>[a.enrollment_id+'|'+a.period_id,a])),pMap=new Map(pr.map(p=>[p.enrollment_id,p]));
+ const domainCounts=domains.map(()=>[0,0,0]);let pending=0;
+ function assessmentState(e,p){let a=p&&aMap.get(e.id+'|'+p.id),r=a&&ratingByAssessment.get(a.id),count=r?.size||0;return {count,done:inds.length>0&&count===inds.length,status:a?.status||'not started',ratings:r}}
+ let learners=ens.map(e=>{let b=assessmentState(e,baseline),m=assessmentState(e,monthly),pr=pMap.get(e.id),reportCount=Object.entries(pr?.ratings||{}).filter(([k,v])=>/^\d+$/.test(k)&&Number(k)<progressColumns.length&&['BG','DV','CO'].includes(v)).length;for(let a of [b,m])if(a.status==='submitted')pending++;for(let [id,v] of m.ratings||[]){let d=valid.get(id)-1;if(domainCounts[d])domainCounts[d][v>=3?0:v===2?1:2]++}return {id:e.student_id,name:e.kg_students?.full_name||'Learner',b,m,reportCount,reportDone:reportCount===progressColumns.length,reportStarted:reportCount>0||!!pr?.remarks||Object.keys(pr?.attendance||{}).length>0};}).sort((a,b)=>a.name.localeCompare(b.name));
+ return {s,learners,domainCounts,pending,base:learners.filter(x=>x.b.done).length,month:learners.filter(x=>x.m.done).length,report:learners.filter(x=>x.reportDone).length};
+ }));
+ if(token!==kgDashToken||kgView!=='dashboard')return;kgDashData=results;kgRenderDashboard(baseline,monthly,term);$('kgDashMessage').textContent=results.length?'':'No accessible classes for this academic year.';
+ }catch(err){if(token===kgDashToken){$('kgDashMessage').textContent='Dashboard unavailable: '+(err.message||err);$('kgDashContent').replaceChildren();}}
+}
+function kgRenderDashboard(baseline,monthly,term){
+ const rows=kgDashData,n=rows.reduce((a,r)=>a+r.learners.length,0),sum=k=>rows.reduce((a,r)=>a+r[k],0),b=sum('base'),m=sum('month'),p=sum('report'),pending=sum('pending'),admin=profile.role!=='teacher',activeTasks=Number(!!baseline)+Number(!!monthly)+1;
+ let cards=kgKpi(admin?'Students':'My Students',n,'users','Active learners','class')+(admin?kgKpi('KG Classes',rows.length,'school','Accessible classes','class')+kgKpi('Assessment Completion',n?kgPercent(b+m+p,n*activeTasks)+'%':'—','chart','Completed learner records','reports')+kgKpi('Pending Reviews',pending,'clock','Baseline / selected month','review'):kgKpi('Baseline Completed',baseline?b+'/'+n:'—','check','All indicators rated','baseline')+kgKpi('Monthly Progress',monthly?m+'/'+n:'—','chart','Selected month','monthly')+kgKpi('Pending Entries',n*activeTasks-b-m-p,'clock','Incomplete learner records','class'));
+ const overview='<div class="card"><h2>Assessment overview</h2>'+[['Baseline Assessment',b,!!baseline],['Monthly Progress',m,!!monthly],['Progress Report · Term '+term,p,true]].map(([label,num,has])=>'<div style="margin:14px 0"><strong>'+esc(label)+'</strong>'+(has?kgMeter(num,n):'<p class="muted small">No period configured</p>')+'</div>').join('')+'</div>';
+ const classTable='<div class="card"><h2>Class overview</h2><div class="kg-scroll"><table class="kg-table"><thead><tr><th>Class</th><th>Students</th><th>Baseline</th><th>Monthly progress</th><th>Progress report</th><th>Action</th></tr></thead><tbody>'+rows.map(r=>'<tr><td><b>'+esc(kgName(r.s))+'</b></td><td>'+r.learners.length+'</td><td>'+(baseline?kgCompletion(r.base,r.learners.length):'—')+'</td><td>'+(monthly?kgCompletion(r.month,r.learners.length):'—')+'</td><td>'+kgCompletion(r.report,r.learners.length)+'</td><td><button class="ghost" data-open-class="'+esc(r.s.id)+'">View</button></td></tr>').join('')+'</tbody></table></div></div>';
+ if(admin){
+ $('kgDashContent').innerHTML='<div class="kg-kpis">'+cards+'</div><div class="kg-dashboard-grid"><div class="card"><h2>Assessment completion by class</h2>'+rows.map(r=>'<div class="kg-classbar"><div><b>'+esc(kgName(r.s))+'</b><small>'+r.learners.length+' students</small></div><div>'+kgMeter(r.base+r.month+r.report,r.learners.length*activeTasks)+'</div></div>').join('')+'</div>'+overview+classTable+(profile.role==='super_admin'?'<div class="card"><div class="kg-task-head"><span class="kg-icon">'+kgIcon('lock')+'</span><h2>Teacher Accounts</h2></div><p class="muted">Manage teacher access and password recovery.</p><button data-view="accounts">Manage teacher accounts</button></div>':'')+'</div>';
+ }else{
+ const tasks=[['Baseline Assessment','Initial developmental assessment','baseline','clipboard',b,!!baseline],['Monthly Progress','Monthly indicator ratings','monthly','chart',m,!!monthly],['Progress Report Entry','Term '+term+' competency ratings','progress','file',p,true]];
+ let table='<div class="card"><div class="row"><h2>My Class · Student progress</h2><input id="kgStudentSearch" type="search" placeholder="Search learner…" aria-label="Search learners" style="max-width:230px"></div><div class="kg-scroll"><table class="kg-table"><thead><tr><th>Student</th><th>Baseline</th><th>Monthly</th><th>Progress report</th><th>Action</th></tr></thead><tbody>'+rows.flatMap(r=>r.learners.map(l=>'<tr data-learner-name="'+esc(l.name.toLowerCase())+'"><td><b>'+esc(l.name)+'</b>'+(rows.length>1?'<div class="small muted">'+esc(kgName(r.s))+'</div>':'')+'</td><td>'+kgLearnerState(l.b,baseline)+'</td><td>'+kgLearnerState(l.m,monthly)+'</td><td>'+(l.reportDone?kgState('Completed','done'):l.reportStarted?kgState('In progress','partial'):kgState('Not started'))+'</td><td><button class="ghost" data-student="'+esc(l.id)+'" data-student-class="'+esc(r.s.id)+'">View</button></td></tr>')).join('')+'</tbody></table></div></div>';
+ let dc=domains.map((d,i)=>[d.short,rows.reduce((acc,r)=>acc.map((v,k)=>v+r.domainCounts[i][k]),[0,0,0])]);let graph='<div class="card"><h2>Student progress by domain</h2><p class="muted small">'+esc(monthly?.label||'No monthly assessment selected')+' · Observed ratings only</p>'+dc.map(([label,counts])=>{let total=counts.reduce((a,b)=>a+b,0);return '<div class="kg-domain"><div class="kg-meter-label"><b>'+esc(label)+'</b><span>'+total+' ratings</span></div><div class="kg-domain-stack">'+(total?counts.map(c=>'<span title="'+kgPercent(c,total)+'%" style="width:'+(100*c/total)+'%">'+(c&&c/total>=.12?kgPercent(c,total)+'%':'')+'</span>').join(''):'<span style="color:#71647f;width:100%;background:#eee9f2">No saved ratings</span>')+'</div></div>'}).join('')+'<p class="small muted">Dark purple: Meeting / Extending · Light purple: Developing · Pale: Beginning</p></div>';
+ $('kgDashContent').innerHTML='<div class="kg-kpis">'+cards+'</div><div class="kg-task-grid">'+tasks.map(([name,desc,view,icon,num,has])=>'<section class="card kg-task"><div class="kg-task-head"><span class="kg-icon">'+kgIcon(icon)+'</span><h2>'+esc(name)+'</h2></div><p>'+esc(desc)+'</p>'+(has?kgMeter(num,n):'<span class="muted">No period configured</span>')+'<div class="row"><button data-view="'+view+'">Open →</button></div></section>').join('')+'</div><div class="kg-dashboard-grid">'+table+graph+'</div>';
+ }
+ $('kgDashContent').insertAdjacentHTML('beforeend','<p class="kg-note">Completion means all assessment indicators or progress-report competency ratings are saved. Pending reviews count submitted assessments in the baseline and selected monthly period. Blank ratings are excluded from the domain chart.</p>');
+ $('kgStudentSearch')?.addEventListener('input',e=>document.querySelectorAll('[data-learner-name]').forEach(r=>r.hidden=!r.dataset.learnerName.includes(e.target.value.toLowerCase())));
+}
+function kgLearnerState(a,period){return !period?'—':a.status==='submitted'?kgState('Submitted','review'):a.status==='approved'?kgState('Approved','done'):a.done?kgState('Completed','done'):a.count?kgState('In progress','partial'):kgState('Not started')}
+async function kgNavigate(view,sectionId,studentId){
+ if(!profile)return;if(view==='accounts'&&profile.role!=='super_admin')return;if(view==='review'&&profile.role==='teacher')return;
+ if(view==='progress'){ const selected=sections.find(s=>s.id===$('section').value&&s.academic_year_id===$('kgYear').value)||sections.find(s=>s.academic_year_id===$('kgYear').value);if(selected&&selected.id!==$('section').value){$('section').value=selected.id;await loadSection();} $('progressTerm').value=$('kgTerm').value;$('progressOpen').click();return;}
+ kgView=view;document.querySelectorAll('.kg-nav[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+ const dashboard=view==='dashboard',accounts=view==='accounts';
+ $('kgDashboard').classList.toggle('hidden',!dashboard);$('kgFilterBar').classList.toggle('hidden',!dashboard);$('kgAccounts').classList.toggle('hidden',!accounts);$('kgWorkActions').classList.toggle('hidden',dashboard||accounts);
+ const work=!dashboard&&!accounts, entry=['class','baseline','monthly'].includes(view);
+ $('kgEntry').classList.toggle('hidden',!work||!entry);$('kgClassReport').classList.toggle('hidden',!work||!['class','monthly','reports','baseline'].includes(view));$('kgStudentReport').classList.toggle('hidden',!work||!['class','student'].includes(view));$('admin').classList.toggle('hidden',!work||view!=='review'||profile.role==='teacher');
+ $('kgPageTitle').textContent=dashboard?(profile.role==='teacher'?'Teacher Dashboard':'KG Baseline Tracker'):({accounts:'Teacher Accounts',class:'Class Records',baseline:'Baseline Assessment',monthly:'Monthly Progress',reports:'Reports & Analytics',student:'Student Progress',review:'Assessment Review'}[view]||'KG Baseline Tracker');
+ $('kgPageSubtitle').textContent=dashboard?(profile.role==='teacher'?'Welcome, '+profile.display_name:profile.role==='super_admin'?'Superadmin Dashboard':'Supervisor Dashboard'):(currentSection?kgName(currentSection):'');
+ if(dashboard){await kgLoadDashboard();return;}if(accounts){await kgLoadAccounts();return;}
+ let choice=sectionId||($('section').value&&sections.filter(s=>s.academic_year_id===$('kgYear').value).find(s=>s.id===$('section').value)?.id)||sections.find(s=>s.academic_year_id===$('kgYear').value)?.id||$('section').value;
+ if(choice!==$('section').value||!currentSection){$('section').value=choice;await loadSection();}
+ let period=view==='baseline'?periods.find(p=>p.kind==='baseline'&&p.academic_year_id===currentSection?.academic_year_id)?.id:view==='monthly'?$('kgMonth').value:null;
+ if(period&&[...$('month').options].some(o=>o.value===period)){$('month').value=period;render();}
+ if(studentId&&students.some(s=>s.id===studentId)){$('studentSelect').value=studentId;renderStudent();}
+ kgSyncWork();window.scrollTo({top:0,behavior:'instant'});
+}
+function kgSyncWork(){if(currentSection&&kgView!=='dashboard'&&kgView!=='accounts')$('kgPageSubtitle').textContent=kgName(currentSection);setopts($('kgWorkClass'),sections,s=>kgName(s),s=>s.id);$('kgWorkClass').value=$('section').value;setopts($('kgWorkPeriod'),[...$('month').options],o=>o.label,o=>o.value);$('kgWorkPeriod').value=$('month').value;}
+$('kgWorkClass').onchange=async()=>{$('section').value=$('kgWorkClass').value;await loadSection();kgSyncWork();};
+$('kgWorkPeriod').onchange=()=>{$('month').value=$('kgWorkPeriod').value;render();kgSyncWork();};
+$('kgYear').onchange=()=>{kgSetMonths();kgLoadDashboard()};$('kgTerm').onchange=kgLoadDashboard;$('kgMonth').onchange=kgLoadDashboard;$('kgLoad').onclick=kgLoadDashboard;
+$('app').addEventListener('click',e=>{const button=e.target.closest('button');if(!button)return;if(button.dataset.view)kgNavigate(button.dataset.view);if(button.dataset.openClass)kgNavigate('class',button.dataset.openClass);if(button.dataset.student)kgNavigate('student',button.dataset.studentClass,button.dataset.student);if(button.dataset.reset)kgOpenReset(button.dataset.reset);});
+progressDialog.addEventListener('close',()=>{if(kgView==='dashboard')kgLoadDashboard();});
+async function kgLoadAccounts(){
+ if(profile?.role!=='super_admin')return;const token=++kgAccountToken;$('kgAccountMessage').textContent='Loading teacher accounts…';$('kgAccountRows').replaceChildren();
+ try{
+ // Server function is preferred. RLS-protected reads are a fallback for monitoring.
+ const [staff,assignments]=await Promise.all([db.from('kg_staff').select('user_id,email,display_name,role,active,must_change_password').eq('role','teacher').order('display_name'),db.from('kg_staff_sections').select('user_id,section_id')]);
+ if(token!==kgAccountToken)return;kgAccounts=check(staff);kgAssignments=check(assignments);setopts($('kgAccountClass'),[{id:'',level:'',name:'All classes'},...sections],s=>s.id?kgName(s):s.name,s=>s.id);kgRenderAccounts();$('kgAccountMessage').textContent=kgAccounts.length+' teacher accounts available to your administrator role.';
+ }catch(err){$('kgAccountMessage').textContent='Unable to load accounts: '+(err.message||err);}
+}
+function kgRenderAccounts(){if(profile?.role!=='super_admin')return;const search=$('kgAccountSearch').value.trim().toLowerCase(),cls=$('kgAccountClass').value,st=$('kgAccountStatus').value;let rows=kgAccounts.filter(a=>{let ids=kgAssignments.filter(x=>x.user_id===a.user_id).map(x=>x.section_id);return (!search||(a.display_name+' '+a.email).toLowerCase().includes(search))&&(!cls||ids.includes(cls))&&(!st||(st==='active'&&a.active)||(st==='inactive'&&!a.active)||(st==='required'&&a.must_change_password));});$('kgAccountRows').innerHTML=rows.map(a=>'<tr><td><b>'+esc(a.display_name)+'</b></td><td>'+esc(a.email)+'</td><td>'+esc(sections.filter(s=>kgAssignments.some(x=>x.user_id===a.user_id&&x.section_id===s.id)).map(kgName).join(', ')||'Unassigned')+'</td><td>'+kgState(a.active?'Active':'Inactive',a.active?'done':'')+'</td><td>'+kgState(a.must_change_password?'Change required':'Updated',a.must_change_password?'partial':'done')+'</td><td><button class="ghost" data-reset="'+esc(a.user_id)+'" '+(!a.active?'disabled':'')+'>Reset password</button></td></tr>').join('')||'<tr><td colspan="6" class="muted">No matching teacher accounts.</td></tr>'}
+['kgAccountSearch','kgAccountClass','kgAccountStatus'].forEach(id=>$(id).addEventListener(id==='kgAccountSearch'?'input':'change',kgRenderAccounts));$('kgAccountRefresh').onclick=kgLoadAccounts;
+function kgOpenReset(id){if(profile?.role!=='super_admin')return;kgResetTarget=kgAccounts.find(a=>a.user_id===id&&a.active);if(!kgResetTarget)return;$('kgResetName').textContent=kgResetTarget.display_name+' · '+kgResetTarget.email;$('kgResetPassword').value='';$('kgResetMessage').textContent='';$('kgResetDialog').showModal();}
+$('kgResetClose').onclick=$('kgResetCancel').onclick=()=>$('kgResetDialog').close();
+$('kgResetForm').onsubmit=async e=>{e.preventDefault();if(profile?.role!=='super_admin'||!kgResetTarget)return;const btn=$('kgResetConfirm'),password=$('kgResetPassword').value;btn.disabled=true;$('kgResetMessage').textContent='Resetting…';try{const result=await db.functions.invoke('kg-teacher-password-reset',{body:{user_id:kgResetTarget.user_id,temporary_password:password}});if(result.error||!result.data?.ok)throw new Error(result.data?.error||'Secure password reset is unavailable. Contact the system administrator.');$('kgResetPassword').value='';$('kgResetDialog').close();await kgLoadAccounts();$('kgAccountMessage').textContent='Password reset. A new password is required at the teacher’s next sign-in.';}catch(err){$('kgResetMessage').textContent=err.message||'Password reset failed.';}finally{btn.disabled=false;$('kgResetPassword').value='';}};
+
+$('kgPasswordSignOut').onclick=async()=>{await db.auth.signOut();location.reload()};
 if(db){
  db.auth.onAuthStateChange((event,session)=>{
+  if(event==='SIGNED_OUT'&&!recoveryMode){document.body.classList.remove('portal-active');$('app').classList.add('hidden');$('passwordChange').classList.add('hidden');$('login').classList.remove('hidden');}
   if(event==='PASSWORD_RECOVERY'&&session){showRecovery(true);$('recoveryMessage').textContent='';history.replaceState(null,'',location.pathname);}
  });
  if(recoveryMode){showRecovery(false);$('recoveryMessage').textContent='Checking password-reset link…';}
