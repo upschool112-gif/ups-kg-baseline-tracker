@@ -188,6 +188,10 @@ body.portal-active>.header{display:none}body.portal-active>main{max-width:none;p
 .kg-reminder-success h3{font-size:24px;margin-bottom:10px}
 @media(max-width:600px){.kg-reminder-header{padding:18px 16px 10px;gap:8px}.kg-reminder-header h2{font-size:20px}.kg-reminder-body{padding:8px 15px 12px}.kg-reminder-list{padding:0 10px}.kg-reminder-row{grid-template-columns:25px minmax(0,1fr) auto;gap:8px;padding:11px 0}.kg-reminder-row .kg-reminder-progress{grid-column:2/4;grid-row:2;margin-top:0}.kg-reminder-row .kg-reminder-row-action{grid-column:3;grid-row:1}.kg-reminder-title{font-size:14px}.kg-reminder-footer{padding:12px 15px;gap:7px}.kg-reminder-footer button{font-size:12px;padding:10px}.kg-reminder-header .kg-icon{width:34px;height:34px}}
 
+#kgAnalysis{min-width:0;color:#312240}.ka-filters,.ka-toolbar,.ka-card,.ka-chart,.ka-table-card{background:#fff;border:1px solid #ded2e9;border-radius:13px;box-shadow:0 2px 9px #49235e0a}.ka-filters{display:grid;grid-template-columns:repeat(5,minmax(110px,1fr));gap:10px;padding:13px;align-items:end;margin-bottom:12px}.ka-filters select{min-height:36px;padding:7px;font-size:13px}.ka-filters label{min-width:0}.ka-filters .label{color:#513071;margin-bottom:4px}.ka-actions{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1;justify-content:flex-end}.ka-actions button{padding:8px 13px}.ka-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 13px;margin-bottom:12px}.ka-toggle{display:flex;border:1px solid #a68ac5;border-radius:9px;overflow:hidden}.ka-toggle button{border-radius:0;background:#fff;color:#643197;padding:8px 13px;box-shadow:none}.ka-toggle button[aria-pressed=true]{background:#633090;color:#fff}.ka-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;font-weight:650}.ka-legend span{display:flex;gap:5px;align-items:center}.ka-dot{width:11px;height:11px;border-radius:100%;display:inline-block;flex:none}.ka-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:10px 0 13px}.ka-card{border-left:5px solid var(--ka-color);padding:12px 14px;min-width:0}.ka-card h3{font-size:15px;margin:0;color:#50257c}.ka-card strong{font-size:25px;color:#442067;display:block;line-height:1.3}.ka-card .ka-gain{font-weight:650;color:#35664a}.ka-card .ka-gain.down{color:#a12541}.ka-card .ka-gain.none{color:#746b82}.ka-meter{height:5px;background:#eee7f4;border-radius:8px;overflow:hidden;margin-top:6px}.ka-meter span{display:block;height:100%;background:var(--ka-color)}.ka-charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:12px 0}.ka-charts.one{grid-template-columns:minmax(0,1fr)}.ka-chart{padding:11px;min-width:0;overflow:hidden}.ka-chart h3{color:#50257c;font-size:15px;margin:0 0 7px;min-height:40px;line-height:1.3}.ka-charts.one h3{min-height:0}.ka-chart svg{display:block;width:100%;height:auto;overflow:visible}.ka-chart circle[tabindex]{cursor:pointer}.ka-chart circle:focus{outline:none;stroke:#211337;stroke-width:3}.ka-chart .ka-empty{color:#746b82;font-size:12px;text-align:center;padding:8px}.ka-chart-latest{display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:center;font-size:12px}.ka-chart-latest b{white-space:nowrap}.ka-chart-latest small{color:#746b82}.ka-point{margin:8px 0 12px;padding:9px 12px;border-left:3px solid #8355b0;background:#f4edf9;border-radius:6px;color:#452568;font-size:13px}.ka-table-card{padding:13px;overflow:hidden;margin-top:12px}.ka-table-card h3{color:#50257c;margin:0 0 10px;font-size:17px}.ka-table-wrap{overflow:auto}.ka-table{width:100%;border-collapse:collapse;font-size:13px;min-width:450px}.ka-table th{background:#e9def6;color:#49256c;padding:8px;text-align:left}.ka-table td{padding:8px;border-bottom:1px solid #e9e1f1}.ka-table th:not(:first-child),.ka-table td:not(:first-child){text-align:center}.ka-table td small{display:block;color:#746b82;font-size:11px}.ka-note{color:#746b82;font-size:12px;margin:12px 0}.ka-context{font-size:13px;color:#573477;margin:4px 0 8px;font-weight:600}.ka-status{padding:8px;color:#746b82}.ka-status:empty{display:none}.ka-filters button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:1250px){.ka-charts{grid-template-columns:repeat(2,minmax(0,1fr))}.ka-filters{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:800px){.ka-charts,.ka-kpis{grid-template-columns:minmax(0,1fr)}.ka-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.ka-chart h3{min-height:0}.ka-actions{justify-content:stretch}.ka-actions button{flex:1}.ka-toggle{width:100%}.ka-toggle button{flex:1}}
+@media print{body.ka-print{background:white}.ka-print .kg-main{max-width:none;padding:0}.ka-print .kg-top{margin-bottom:10px}.ka-print .ka-filters,.ka-print .ka-toggle,.ka-print .ka-point,.ka-print .ka-status{display:none!important}.ka-print .ka-toolbar{padding:5px;box-shadow:none}.ka-print .ka-kpis,.ka-print .ka-charts{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.ka-print .ka-charts.one{grid-template-columns:1fr}.ka-print .ka-card,.ka-print .ka-chart,.ka-print .ka-table-card{break-inside:avoid;box-shadow:none;padding:8px}.ka-print .ka-table-wrap{overflow:visible}.ka-print .ka-table{min-width:0}.ka-print .ka-chart h3{font-size:11px}.ka-print .ka-note{font-size:10px}.ka-print #kgAnalysis{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
 </style>
 </head>
 <body>
@@ -313,6 +317,14 @@ body.portal-active>.header{display:none}body.portal-active>main{max-width:none;p
         </table>
       </div>
     </section>
+
+<section id="kgAnalysis" class="hidden" aria-labelledby="kaTitle">
+ <h2 id="kaTitle" class="kg-work-title" style="margin-bottom:3px">Developmental Progress Analysis</h2><p class="muted" style="margin:0 0 12px">Monthly averages by developmental domain · Rating scale 1–4</p>
+ <div class="ka-filters"><label><span class="label">Academic year</span><select id="kaYear"></select></label><label><span class="label">Classes</span><select id="kaClass"></select></label><label><span class="label">Domain</span><select id="kaDomain"></select></label><label><span class="label">From</span><select id="kaFrom"></select></label><label><span class="label">To</span><select id="kaTo"></select></label><div class="ka-actions"><button id="kaReset" type="button" class="ghost">Reset filters</button><button id="kaRefresh" type="button" class="ghost">Refresh data</button><button id="kaPrint" type="button" disabled>Export PDF / Print</button></div></div>
+ <div class="ka-toolbar"><div class="ka-toggle" role="group" aria-label="Comparison mode"><button type="button" id="kaCompareClasses" aria-pressed="true">Compare classes</button><button type="button" id="kaCompareDomains" aria-pressed="false">Compare domains</button></div><div class="ka-legend" id="kaLegend"></div></div>
+ <div id="kaStatus" class="ka-status" role="status" aria-live="polite"></div><p id="kaContext" class="ka-context"></p><div id="kaKPIs" class="ka-kpis"></div><div id="kaCharts" class="ka-charts"></div><div id="kaPoint" class="ka-point" role="status" hidden></div><div id="kaTable" class="ka-table-card" hidden></div>
+ <p class="ka-note">Observed saved ratings only (including drafts). Missing ratings are excluded, not zero. Coverage = recorded valid ratings ÷ possible ratings for active learners. KG1 and KG2 use level-specific indicators; compare developmental trends, not class rankings. Growth compares the selected end period with Initial Baseline.</p>
+</section>
 
     <section id="kgClassReport" class="card hidden">
       <div class="section-title">
@@ -1411,13 +1423,13 @@ async function kgNavigate(view,sectionId,studentId,requestedPeriodId){
  if(!profile)return;if(view==='accounts'&&profile.role!=='super_admin')return;if(view==='review'&&profile.role==='teacher')return;
  if(view==='progress'){ const selected=sections.find(s=>s.id===$('section').value&&s.academic_year_id===$('kgYear').value)||sections.find(s=>s.academic_year_id===$('kgYear').value);if(selected&&selected.id!==$('section').value){$('section').value=selected.id;await loadSection();} $('progressTerm').value=$('kgTerm').value;$('progressOpen').click();return;}
  kgView=view;document.querySelectorAll('.kg-nav[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
- const dashboard=view==='dashboard',accounts=view==='accounts';
- $('kgDashboard').classList.toggle('hidden',!dashboard);$('kgFilterBar').classList.toggle('hidden',!dashboard);$('kgAccounts').classList.toggle('hidden',!accounts);$('kgWorkActions').classList.toggle('hidden',dashboard||accounts);
- const work=!dashboard&&!accounts, entry=['class','baseline','monthly'].includes(view);
+ const dashboard=view==='dashboard',accounts=view==='accounts',analytics=view==='reports';if(!analytics){++kaToken;kaClear();}$('kgAnalysis').classList.toggle('hidden',!analytics);
+ $('kgDashboard').classList.toggle('hidden',!dashboard);$('kgFilterBar').classList.toggle('hidden',!dashboard);$('kgAccounts').classList.toggle('hidden',!accounts);$('kgWorkActions').classList.toggle('hidden',dashboard||accounts||analytics);
+ const work=!dashboard&&!accounts&&!analytics, entry=['class','baseline','monthly'].includes(view);
  $('kgEntry').classList.toggle('hidden',!work||!entry);$('kgClassReport').classList.toggle('hidden',!work||!['class','monthly','reports','baseline'].includes(view));$('kgStudentReport').classList.toggle('hidden',!work||!['class','student'].includes(view));$('admin').classList.toggle('hidden',!work||view!=='review'||profile.role==='teacher');
  $('kgPageTitle').textContent=dashboard?(profile.role==='teacher'?'Teacher Dashboard':'KG Baseline Tracker'):({accounts:'Teacher Accounts',class:'Class Records',baseline:'Baseline Assessment',monthly:'Monthly Progress',reports:'Reports & Analytics',student:'Student Progress',review:'Assessment Review'}[view]||'KG Baseline Tracker');
  $('kgPageSubtitle').textContent=dashboard?(profile.role==='teacher'?'Welcome, '+profile.display_name:profile.role==='super_admin'?'Superadmin Dashboard':'Supervisor Dashboard'):(currentSection?kgName(currentSection):'');
- if(dashboard){await kgLoadDashboard();return;}if(accounts){await kgLoadAccounts();return;}
+ if(dashboard){await kgLoadDashboard();return;}if(accounts){await kgLoadAccounts();return;}if(analytics){$('kgPageSubtitle').textContent='Monthly developmental trends';window.scrollTo({top:0,behavior:'instant'});await kaOpen();return;}
  let choice=sectionId||($('section').value&&sections.filter(s=>s.academic_year_id===$('kgYear').value).find(s=>s.id===$('section').value)?.id)||sections.find(s=>s.academic_year_id===$('kgYear').value)?.id||$('section').value;
  if(choice!==$('section').value||!currentSection){$('section').value=choice;await loadSection();}
  let period=requestedPeriodId||(view==='baseline'?periods.find(p=>p.kind==='baseline'&&p.academic_year_id===currentSection?.academic_year_id)?.id:view==='monthly'?$('kgMonth').value:null);
@@ -1425,7 +1437,7 @@ async function kgNavigate(view,sectionId,studentId,requestedPeriodId){
  if(studentId&&students.some(s=>s.id===studentId)){$('studentSelect').value=studentId;renderStudent();}
  kgSyncWork();window.scrollTo({top:0,behavior:'instant'});
 }
-function kgSyncWork(){if(currentSection&&kgView!=='dashboard'&&kgView!=='accounts')$('kgPageSubtitle').textContent=kgName(currentSection);setopts($('kgWorkClass'),sections,s=>kgName(s),s=>s.id);$('kgWorkClass').value=$('section').value;setopts($('kgWorkPeriod'),[...$('month').options],o=>o.label,o=>o.value);$('kgWorkPeriod').value=$('month').value;}
+function kgSyncWork(){if(currentSection&&kgView!=='dashboard'&&kgView!=='accounts'&&kgView!=='reports')$('kgPageSubtitle').textContent=kgName(currentSection);setopts($('kgWorkClass'),sections,s=>kgName(s),s=>s.id);$('kgWorkClass').value=$('section').value;setopts($('kgWorkPeriod'),[...$('month').options],o=>o.label,o=>o.value);$('kgWorkPeriod').value=$('month').value;}
 $('kgWorkClass').onchange=async()=>{$('section').value=$('kgWorkClass').value;await loadSection();kgSyncWork();};
 $('kgWorkPeriod').onchange=()=>{$('month').value=$('kgWorkPeriod').value;render();kgSyncWork();};
 $('kgYear').onchange=()=>{kgSetMonths();kgLoadDashboard()};$('kgTerm').onchange=kgLoadDashboard;$('kgMonth').onchange=kgLoadDashboard;$('kgLoad').onclick=kgLoadDashboard;
@@ -1447,6 +1459,103 @@ $('kgResetForm').onsubmit=async e=>{e.preventDefault();if(profile?.role!=='super
 
 /* Teacher reminders: only authorized class enrollments and saved indicator ratings. */
 let kgReminderRequest=0,kgReminderRows=[],kgReminderAutoShown=false;
+/* Read-only monthly analytics. All queries use the signed-in client and existing section RLS. */
+const kaClassPalette=['#8100b5','#0056d6','#008f87','#ad5e00','#bb3c64','#546558'];
+const kaDomainPalette=['#8100b5','#0056d6','#008f87','#bf7100','#c43a66','#546558'];
+let kaMode='classes',kaToken=0,kaScope=[],kaPeriods=[],kaData=[],kaLoaded=false;
+const kaColor=(s,i)=>/camel/i.test(s.name)?kaClassPalette[0]:/oryx/i.test(s.name)?kaClassPalette[1]:/falcon/i.test(s.name)?kaClassPalette[2]:kaClassPalette[i%kaClassPalette.length];
+const kaDomainIndices=()=> $('kaDomain').value===''?domains.map((_,i)=>i):[Number($('kaDomain').value)];
+const kaMean=(m)=>m&&m.count?m.sum/m.count:null;
+const kaCoverage=m=>m?.possible?100*m.count/m.possible:null;
+const kaLabel=p=>p?.kind==='baseline'?'Initial Baseline':p?.label||'—';
+const kaShort=p=>p.kind==='baseline'?'Baseline':/^\d{4}-\d{2}-\d{2}$/.test(p.month_start||'')?new Intl.DateTimeFormat('en',{month:'short',timeZone:'UTC'}).format(new Date(p.month_start+'T12:00:00Z')):p.label;
+const kaOrderSections=rows=>[...rows].sort((a,b)=>String(a.level).localeCompare(String(b.level))||(['Camel','Oryx','Falcon'].indexOf(a.name)+3)%3-(['Camel','Oryx','Falcon'].indexOf(b.name)+3)%3||a.name.localeCompare(b.name));
+function kaSummarize(section,ps,ens,inds,assessments,ratings){
+ const eids=new Set(ens.map(e=>e.id)),pids=new Set(ps.map(p=>p.id));
+ const dmap=new Map(inds.filter(i=>Number.isInteger(Number(i.domain_id))&&i.domain_id>=1&&i.domain_id<=6).map(i=>[i.id,Number(i.domain_id)-1]));
+ const sizes=domains.map((_,i)=>[...dmap.values()].filter(d=>d===i).length);
+ const amap=new Map(assessments.filter(a=>eids.has(a.enrollment_id)&&pids.has(a.period_id)).map(a=>[a.id,a]));
+ const cells=new Map();
+ for(const r of ratings){const a=amap.get(r.assessment_id),d=dmap.get(r.indicator_id),v=Number(r.rating);if(!a||d==null||r.rating==null||![1,2,3,4].includes(v))continue;
+ const key=a.enrollment_id+'|'+a.period_id+'|'+r.indicator_id;cells.set(key,{period:a.period_id,d,v});}
+ const byPeriod=new Map(ps.map(p=>[p.id,domains.map((_,i)=>({sum:0,count:0,possible:eids.size*sizes[i]}))]));
+ for(const {period,d,v} of cells.values()){const m=byPeriod.get(period)[d];m.sum+=v;m.count++;}
+ return {section,byPeriod,enrolled:eids.size};
+}
+function kaMetric(row,pid,ds){const metrics=row?.byPeriod.get(pid)||[];return ds.reduce((a,i)=>{const m=metrics[i];if(m){a.sum+=m.sum;a.count+=m.count;a.possible+=m.possible}return a;},{sum:0,count:0,possible:0});}
+async function kaRead(section,ps,token){
+ const current=()=>token===kaToken&&kgView==='reports';if(!current())throw Error('Request superseded');
+ const [ens,inds]=await Promise.all([kgFetch(()=>db.from('kg_enrollments').select('id').eq('section_id',section.id).eq('active',true).order('id')),kgFetch(()=>db.from('kg_indicators').select('id,domain_id').eq('level',section.level).order('id'))]);
+ const ar=[],rr=[],ids=ens.map(e=>e.id),pids=ps.map(p=>p.id);
+ for(let i=0;i<ids.length&&pids.length;i+=60){if(!current())throw Error('Request superseded');const chunk=ids.slice(i,i+60);ar.push(...await kgFetch(()=>db.from('kg_assessments').select('id,enrollment_id,period_id,status').in('enrollment_id',chunk).in('period_id',pids).order('id')));}
+ for(let i=0;i<ar.length;i+=60){if(!current())throw Error('Request superseded');const chunk=ar.slice(i,i+60).map(a=>a.id);rr.push(...await kgFetch(()=>db.from('kg_ratings').select('id,assessment_id,indicator_id,rating').in('assessment_id',chunk).order('id')));}
+ return kaSummarize(section,ps,ens,inds,ar,rr);
+}
+function kaClear(){kaLoaded=false;kaData=[];$('kaKPIs').replaceChildren();$('kaCharts').replaceChildren();$('kaLegend').replaceChildren();$('kaContext').textContent='';$('kaTable').replaceChildren();$('kaTable').hidden=true;$('kaPoint').hidden=true;$('kaPrint').disabled=true;}
+function kaPeriodOptions(){
+ const yr=$('kaYear').value;kaPeriods=periods.filter(p=>p.academic_year_id===yr&&['baseline','monthly'].includes(p.kind)).sort((a,b)=>(a.kind==='baseline'?0:1)-(b.kind==='baseline'?0:1)||String(a.month_start||'').localeCompare(String(b.month_start||'')));
+ for(const id of ['kaFrom','kaTo'])setopts($(id),kaPeriods,kaLabel,p=>p.id);
+ if(kaPeriods.length){$('kaFrom').value=kaPeriods[0].id;const today=kgReminderDateISO();$('kaTo').value=(kaPeriods.filter(p=>p.kind==='baseline'||!p.month_start||p.month_start<=today).at(-1)||kaPeriods[0]).id;}
+}
+function kaClassOptions(preserve){const choices=kaScope.filter(s=>s.academic_year_id===$('kaYear').value);const old=preserve?$('kaClass').value:'';
+ const options=kaMode==='classes'&&choices.length>1?[{id:'',name:'All '+choices.length+' classes'},...choices]:choices;
+ setopts($('kaClass'),options,s=>s.id?kgName(s):s.name,s=>s.id);if(options.some(s=>s.id===old))$('kaClass').value=old;
+}
+async function kaOpen(){
+ const token=++kaToken;kaClear();$('kaStatus').textContent='Checking authorized classes…';kaScope=[];kaMode='classes';kaSetModeButtons();
+ try{
+  if(!profile?.active||profile.must_change_password||!user||!['teacher','supervisor','super_admin'].includes(profile.role))throw Error('No authorized analytics access.');
+  // The existing kg_sections SELECT policy enforces assigned-class access on the database.
+  let scope=sections;
+  if(profile.role==='teacher'){const assignments=await kgFetch(()=>db.from('kg_staff_sections').select('section_id').eq('user_id',user.id).order('section_id'));const ids=new Set(assignments.map(a=>a.section_id));scope=scope.filter(s=>ids.has(s.id));}
+  if(token!==kaToken||kgView!=='reports')return;kaScope=kaOrderSections(scope);
+  const years=[...new Set(kaScope.map(s=>s.academic_year_id))];setopts($('kaYear'),years,id=>[...$('kgYear').options].find(o=>o.value===id)?.textContent||'Academic year',id=>id);if(years.includes($('kgYear').value))$('kaYear').value=$('kgYear').value;
+  setopts($('kaDomain'),[{name:'All 6 domains',i:''},...domains.map((d,i)=>({name:d.name,i:String(i)}))],x=>x.name,x=>x.i);kaPeriodOptions();kaClassOptions(false);await kaLoad();
+ }catch(e){if(token===kaToken&&kgView==='reports')$('kaStatus').textContent='Analytics unavailable: '+(e.message||e);}
+}
+async function kaLoad(){
+ const token=++kaToken;kaClear();const chosenYear=$('kaYear').value,chosenClass=$('kaClass').value;const ps=[...kaPeriods],scope=kaScope.filter(s=>s.academic_year_id===chosenYear&&(!chosenClass||s.id===chosenClass));
+ if(!scope.length||!ps.length){$('kaStatus').textContent='No authorized classes or assessment periods for this academic year.';return;}
+ $('kaStatus').textContent='Loading saved ratings…';
+ try{const data=await Promise.all(scope.map(s=>kaRead(s,ps,token)));if(token!==kaToken||kgView!=='reports')return;kaData=data;kaLoaded=true;$('kaStatus').textContent='';kaRender();}
+ catch(e){if(token===kaToken&&kgView==='reports'){$('kaStatus').textContent='Unable to load analytics. '+(e.message||e);kaClear();}}
+}
+function kaSetModeButtons(){$('kaCompareClasses').setAttribute('aria-pressed',String(kaMode==='classes'));$('kaCompareDomains').setAttribute('aria-pressed',String(kaMode==='domains'));}
+function kaModeChange(mode){if(kaMode===mode)return;kaMode=mode;kaSetModeButtons();const old=$('kaClass').value;kaClassOptions(true);if(old!==$('kaClass').value||!kaLoaded)void kaLoad();else kaRender();}
+function kaRange(){const a=kaPeriods.findIndex(p=>p.id===$('kaFrom').value),b=kaPeriods.findIndex(p=>p.id===$('kaTo').value);return kaPeriods.slice(Math.max(0,a),Math.max(a,b)+1);}
+function kaFixRange(changed){const a=kaPeriods.findIndex(p=>p.id===$('kaFrom').value),b=kaPeriods.findIndex(p=>p.id===$('kaTo').value);if(a>b){if(changed==='kaFrom')$('kaTo').value=$('kaFrom').value;else $('kaFrom').value=$('kaTo').value;}kaRender();}
+function kaGain(m,base){const a=kaMean(m),b=kaMean(base);if(a==null||b==null)return {label:'Baseline comparison unavailable',cls:'none'};const delta=a-b;return {label:(delta>0?'+':'')+delta.toFixed(2)+' from baseline',cls:delta<0?'down':delta===0?'none':''};}
+function kaKpi(label,color,m,base){const mean=kaMean(m),coverage=kaCoverage(m),g=kaGain(m,base);return '<article class="ka-card" style="--ka-color:'+color+'"><h3>'+esc(label)+'</h3><strong>'+fmt(mean)+' <small style="font-size:13px;color:#746b82">/ 4</small></strong><div class="small ka-gain '+g.cls+'">'+esc(g.label)+'</div><div class="small muted">'+(coverage==null?'No configured ratings':fmt(coverage,1)+'% coverage · '+m.count+'/'+m.possible)+'</div><div class="ka-meter"><span style="width:'+(coverage||0)+'%"></span></div></article>';}
+function kaChart(title,series,ps,wide=false){
+ const W=wide?900:440,H=wide?260:200,L=35,R=15,T=13,B=49,x=i=>L+(W-L-R)*(ps.length===1?.5:i/(ps.length-1)),y=v=>H-B-(v-1)*(H-T-B)/3;
+ let svg=[1,2,3,4].map(v=>'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e8dfef"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" font-size="11" text-anchor="end" fill="#746b82">'+v+'.0</text>').join('');
+ svg+=ps.map((p,i)=>'<text transform="translate('+x(i)+','+(H-B+14)+') rotate(-35)" text-anchor="end" fill="#746b82" font-size="10">'+esc(kaShort(p))+'</text>').join('');
+ let any=false;
+ for(const s of series){let path='',paths=[];s.values.forEach((m,i)=>{const v=kaMean(m);if(v===null){if(path)paths.push(path);path='';return;}any=true;path+=(path?' L':'M')+x(i)+','+y(v);});if(path)paths.push(path);
+ svg+=paths.map(p=>'<path d="'+p+'" stroke="'+s.color+'" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>').join('');
+ svg+=s.values.map((m,i)=>{const v=kaMean(m);if(v===null)return '';const desc=s.label+' · '+title+' · '+kaLabel(ps[i])+': '+fmt(v)+' / 4 · '+m.count+'/'+m.possible+' ratings ('+fmt(kaCoverage(m),1)+'% coverage)';return '<circle cx="'+x(i)+'" cy="'+y(v)+'" r="4" fill="'+s.color+'" stroke="white" stroke-width="1" tabindex="0" role="button" aria-label="'+esc(desc)+'" data-ka-point="'+esc(desc)+'"><title>'+esc(desc)+'</title></circle>';}).join('');}
+ const latest=series.map(s=>'<b style="color:'+s.color+'" title="'+esc(s.label)+'">'+esc(s.label)+': '+fmt(kaMean(s.values.at(-1)))+'</b>').join('');
+ return '<article class="ka-chart"><h3>'+esc(title)+'</h3><svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="'+esc(title+' monthly trends')+'">'+svg+'</svg>'+(!any?'<div class="ka-empty">No saved ratings match these filters.</div>':'')+'<div class="ka-chart-latest"><small>'+esc(kaLabel(ps.at(-1)))+'</small>'+latest+'</div></article>';
+}
+function kaRender(){
+ if(!kaLoaded||kgView!=='reports')return;const ps=kaRange(),ds=kaDomainIndices();if(!ps.length||!kaData.length)return;
+ const end=ps.at(-1),baseline=kaPeriods.find(p=>p.kind==='baseline'),rows=kaData;const label=kaLabel(end);$('kaPoint').hidden=true;
+ $('kaContext').textContent=([...$('kaYear').options].find(o=>o.value===$('kaYear').value)?.textContent||'')+' · '+kaLabel(ps[0])+' – '+label+' · '+(kaMode==='classes'?'Compare classes':'Compare domains');
+ const classSeries=rows.map((r,i)=>({r,label:kgName(r.section),color:kaColor(r.section,i)})),domainSeries=ds.map(i=>({i,label:domains[i].short,color:kaDomainPalette[i]}));
+ const series=kaMode==='classes'?classSeries:domainSeries;
+ $('kaLegend').innerHTML=series.map(s=>'<span><i class="ka-dot" style="background:'+s.color+'"></i>'+esc(s.label)+'</span>').join('');
+ $('kaKPIs').innerHTML=kaMode==='classes'?classSeries.map(s=>kaKpi(s.label,s.color,kaMetric(s.r,end.id,ds),kaMetric(s.r,baseline?.id,ds))).join(''):domainSeries.map(s=>kaKpi(domains[s.i].name,s.color,kaMetric(rows[0],end.id,[s.i]),kaMetric(rows[0],baseline?.id,[s.i]))).join('');
+ let charts=kaMode==='classes'?ds.map(i=>kaChart(domains[i].name,classSeries.map(s=>({...s,values:ps.map(p=>kaMetric(s.r,p.id,[i]))})),ps,ds.length===1)): [kaChart(kgName(rows[0].section)+' · Monthly domain progress',domainSeries.map(s=>({...s,values:ps.map(p=>kaMetric(rows[0],p.id,[s.i]))})),ps,true)];
+ $('kaCharts').classList.toggle('one',charts.length===1);$('kaCharts').innerHTML=charts.join('');
+ $('kaTable').hidden=false;$('kaTable').innerHTML='<h3>'+esc(label)+' · Domain averages and evidence coverage</h3><div class="ka-table-wrap"><table class="ka-table"><thead><tr><th>Developmental domain</th>'+classSeries.map(s=>'<th style="color:'+s.color+'">'+esc(s.label)+'</th>').join('')+'</tr></thead><tbody>'+ds.map(i=>'<tr><td>'+esc(domains[i].name)+'</td>'+classSeries.map(s=>{const m=kaMetric(s.r,end.id,[i]),g=kaGain(m,kaMetric(s.r,baseline?.id,[i]));return '<td><b>'+fmt(kaMean(m))+'</b><small>'+(m.possible?fmt(kaCoverage(m),1)+'% · '+m.count+'/'+m.possible:'No configured ratings')+'</small><small>'+esc(g.label)+'</small></td>';}).join('')+'</tr>').join('')+'</tbody></table></div>';
+ $('kaPrint').disabled=false;
+}
+$('kaYear').onchange=()=>{kaPeriodOptions();kaClassOptions(false);void kaLoad();};$('kaClass').onchange=kaLoad;$('kaDomain').onchange=kaRender;$('kaFrom').onchange=()=>kaFixRange('kaFrom');$('kaTo').onchange=()=>kaFixRange('kaTo');
+$('kaCompareClasses').onclick=()=>kaModeChange('classes');$('kaCompareDomains').onclick=()=>kaModeChange('domains');$('kaRefresh').onclick=kaLoad;$('kaReset').onclick=()=>kaOpen();
+function kaPointSelect(e){const p=e.target.closest?.('[data-ka-point]');if(!p)return;if(e.type==='keydown'&&!['Enter',' '].includes(e.key))return;e.preventDefault();$('kaPoint').hidden=false;$('kaPoint').textContent=p.dataset.kaPoint;}
+$('kaCharts').addEventListener('click',kaPointSelect);$('kaCharts').addEventListener('keydown',kaPointSelect);
+$('kaPrint').onclick=()=>{if(kaLoaded&&kgView==='reports'){document.body.classList.add('ka-print');window.print();}};window.addEventListener('afterprint',()=>document.body.classList.remove('ka-print'));
+
 function kgReminderToday(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dubai',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).reduce((a,x)=>{if(x.type!=='literal')a[x.type]=x.value;return a;},{});}
 function kgReminderDateISO(){const t=kgReminderToday();return t.year+'-'+t.month+'-'+t.day;}
 function kgReminderPeriods(list,year,today){
@@ -1523,3 +1632,4 @@ if(db){
 
 </script>
 </body></html>
+
